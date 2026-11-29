@@ -1,5 +1,980 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>المؤشرات الاستراتيجية</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#14283e;font-family:Tahoma,Arial,sans-serif}header{background:#10283e;color:white;padding:30px;border-bottom:4px solid #b69a60}header h1{margin:10px 0;font-size:25px}header p{color:#d7c49d}main{max-width:1450px;margin:auto;padding:24px}.filters,.panel,.stat{background:white;border:1px solid #e1e6ec;border-radius:14px;padding:20px}.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:center}select,input,button{font:inherit;padding:11px;border:1px solid #ccd4dd;border-radius:8px;background:white;color:inherit}button{background:#10283e;color:white;cursor:pointer}input{flex:1;min-width:160px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:20px 0}.stat strong{display:block;font-size:34px;margin-top:12px}.panel{margin:18px 0}.bar{height:12px;background:#e9edf2;border-radius:8px;overflow:hidden;margin:8px 0 18px}.bar span{display:block;height:100%}.line{display:flex;justify-content:space-between;gap:15px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;min-width:850px}th,td{text-align:right;padding:13px;border-bottom:1px solid #e8edf2;vertical-align:top}th{background:#10283e;color:white}td{white-space:pre-line}small{color:#64748b}.tag{font-weight:bold}dialog{border:0;border-radius:15px;max-width:650px;width:90%;padding:25px}dialog::backdrop{background:#0008}@media print{.filters,button{display:none}main{padding:0}.panel{break-inside:avoid}}
-</style></head><body><header><small style="color:#d7c49d">سري للغاية | للاستخدام المصرح به فقط</small><h1>إدارة شرطة المنطقة الشرقية</h1><p>لوحة متابعة المؤشرات الاستراتيجية</p></header><main><div class="filters"><select id="sheet"></select><select id="goal"></select><select id="status"><option value="all">جميع الحالات</option><option value="good">يحقق المستهدف</option><option value="warn">دون المستهدف بقليل</option><option value="bad">دون المستهدف بكثير</option><option value="none">غير متوفر</option></select><input id="search" placeholder="بحث عن مؤشر"><button id="refresh">تحديث</button><button onclick="window.print()">طباعة</button></div><p id="message" role="status"></p><div class="stats" id="stats"></div><section class="panel"><h2>نسبة تحقق المستهدف</h2><div id="bars"></div></section><section class="panel"><h2>تفاصيل مؤشرات الأداء</h2><div class="scroll"><table><thead><tr><th>م</th><th>المؤشر</th><th>النتيجة</th><th>المستهدف</th><th>التحقق</th><th>الحالة</th><th>التفاصيل</th></tr></thead><tbody id="rows"></tbody></table></div></section></main><dialog id="detail"><div id="detailBody"></div><button onclick="document.getElementById('detail').close()">إغلاق</button></dialog><script>
-const $=id=>document.getElementById(id);let data=[];const colors={good:'#16804a',warn:'#b68108',bad:'#c93636',none:'#64748b'},labels={good:'يحقق المستهدف',warn:'دون المستهدف بقليل',bad:'دون المستهدف بكثير',none:'غير متوفر'};const state=r=>r.achievement===null?'none':r.achievement>=90?'good':r.achievement>=60?'warn':'bad';const pct=r=>r.achievement===null?'—':r.achievement.toFixed(2)+'%';function el(tag,text,parent){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(parent)parent.append(n);return n}function options(id,values,all){const s=$(id),old=s.value;s.replaceChildren();if(all)s.add(new Option(all,'all'));values.forEach(v=>s.add(new Option(v,v)));if([...s.options].some(o=>o.value===old))s.value=old}function goals(){options('goal',[...new Set(data.filter(r=>r.sheet===$('sheet').value).map(r=>r.goal))].filter(Boolean),'جميع الأهداف')}function render(){const q=$('search').value.trim();const rows=data.filter(r=>r.sheet===$('sheet').value&&($('goal').value==='all'||r.goal===$('goal').value)&&($('status').value==='all'||state(r)===$('status').value)&&r.name.includes(q));['stats','bars','rows'].forEach(id=>$(id).replaceChildren());[['إجمالي المؤشرات',rows.length,'#14283e'],...Object.keys(labels).map(k=>[labels[k],rows.filter(r=>state(r)===k).length,colors[k]])].forEach(([label,count,color])=>{const b=el('div',undefined,$('stats'));b.className='stat';el('small',label,b);el('strong',count,b).style.color=color});rows.forEach(r=>{const k=state(r),line=el('div',undefined,$('bars'));line.className='line';el('span',r.name,line);el('strong',pct(r),line).style.color=colors[k];const bar=el('div',undefined,$('bars'));bar.className='bar';const fill=el('span',undefined,bar);fill.style.width=Math.max(0,Math.min(100,r.achievement??0))+'%';fill.style.background=colors[k];const tr=el('tr',undefined,$('rows'));[r.id,r.name,r.result||'—',r.target||'—',pct(r),labels[k]].forEach((v,i)=>{const td=el('td',v,tr);if(i>=4)td.style.color=colors[k]});const b=el('button','عرض',el('td',undefined,tr));b.onclick=()=>{const p=$('detailBody');p.replaceChildren();el('h2',r.name,p);[['الهدف',r.goal],['المحور',r.axis],['وحدة القياس',r.unit],['القطبية',r.polarity],['دورية القياس',r.frequency],['التسبيب',r.reason],['الإجراء التحسيني',r.action],['الملاحظات',r.notes]].forEach(([a,b])=>{el('strong',a,p);el('p',b||'—',p)});$('detail').showModal()}});if(!rows.length)el('p','لا توجد مؤشرات مطابقة',$('bars'))}function load(){$('message').textContent='جاري تحميل البيانات...';if(!window.google?.script?.run){$('message').textContent='يرجى فتح النسخة المنشورة من Google Apps Script لعرض البيانات.';return}google.script.run.withSuccessHandler(d=>{data=d;options('sheet',[...new Set(data.map(r=>r.sheet))]);goals();render();$('message').textContent='تم التحديث: '+new Date().toLocaleString('ar-AE')}).withFailureHandler(()=>{$('message').textContent='تعذر تحميل البيانات. تحقق من الصلاحيات وإعدادات الملف.'}).getDashboardData()}$('sheet').onchange=()=>{goals();render()};$('goal').onchange=render;$('status').onchange=render;$('search').oninput=render;$('refresh').onclick=load;load();
-</script></body></html>
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>لوحة المؤشرات الاستراتيجية</title>
+
+<script src="https://accounts.google.com/gsi/client"async defer></script>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --navy: #10283e;
+    --gold: #b69a60;
+    --background: #f3f5f8;
+    --white: #ffffff;
+    --green: #16804a;
+    --yellow: #b68108;
+    --red: #c93636;
+    --gray: #64748b;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--navy);
+    font-family: Tahoma, Arial, sans-serif;
+}
+
+header {
+    background: var(--navy);
+    color: white;
+    padding: 30px;
+    border-bottom: 4px solid var(--gold);
+}
+
+header h1 {
+    margin: 10px 0;
+    font-size: 25px;
+}
+
+header p {
+    color: #d7c49d;
+}
+
+header small {
+    color: #d7c49d;
+}
+
+main {
+    max-width: 1450px;
+    margin: auto;
+    padding: 24px;
+}
+
+.filters,
+.panel,
+.stat {
+    background: white;
+    border: 1px solid #e1e6ec;
+    border-radius: 14px;
+    padding: 20px;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+}
+
+select,
+input,
+button {
+    font: inherit;
+    padding: 11px;
+    border: 1px solid #ccd4dd;
+    border-radius: 8px;
+    background: white;
+    color: inherit;
+}
+
+button {
+    background: var(--navy);
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #254761;
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+input {
+    flex: 1;
+    min-width: 160px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+    margin: 20px 0;
+}
+
+.stat {
+    border-top: 3px solid var(--gold);
+    transition: 0.2s;
+}
+
+.stat:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px #0000000d;
+}
+
+.stat strong {
+    display: block;
+    font-size: 34px;
+    margin-top: 12px;
+}
+
+.panel {
+    margin: 18px 0;
+}
+
+.panel h2 {
+    font-size: 19px;
+    margin-bottom: 25px;
+}
+
+.bar {
+    height: 12px;
+    background: #e9edf2;
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 8px 0 18px;
+}
+
+.bar span {
+    display: block;
+    height: 100%;
+    border-radius: 8px;
+    transition: width 0.5s;
+}
+
+.line {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    font-size: 14px;
+}
+
+.scroll {
+    overflow: auto;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 850px;
+}
+
+th,
+td {
+    text-align: right;
+    padding: 13px;
+    border-bottom: 1px solid #e8edf2;
+    vertical-align: middle;
+    font-size: 14px;
+}
+
+th {
+    background: var(--navy);
+    color: white;
+}
+
+td {
+    white-space: pre-line;
+}
+
+tbody tr:hover {
+    background: #f7f9fc;
+}
+
+small {
+    color: var(--gray);
+}
+
+dialog {
+    border: 0;
+    border-radius: 15px;
+    max-width: 650px;
+    width: 90%;
+    padding: 25px;
+    color: var(--navy);
+}
+
+dialog::backdrop {
+    background: #0008;
+}
+
+#detailBody p {
+    background: #f3f5f8;
+    padding: 12px;
+    border-radius: 8px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+}
+
+#message {
+    color: var(--gray);
+    font-size: 14px;
+    padding: 5px;
+}
+
+footer {
+    text-align: center;
+    color: var(--gray);
+    padding: 25px;
+    font-size: 12px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+
+    main {
+        padding: 12px;
+    }
+
+    header {
+        padding: 22px;
+    }
+
+    header h1 {
+        font-size: 20px;
+    }
+
+    .filters select,
+    .filters input,
+    .filters button {
+        width: 100%;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stat strong {
+        font-size: 28px;
+    }
+
+}
+
+@media print {
+
+    .filters,
+    button,
+    footer {
+        display: none;
+    }
+
+    main {
+        padding: 0;
+    }
+
+    .panel {
+        break-inside: avoid;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <small>
+        سري للغاية | للاستخدام المصرح به فقط
+    </small>
+
+    <h1>إدارة شرطة المنطقة الشرقية</h1>
+
+    <p>لوحة متابعة المؤشرات الاستراتيجية</p>
+
+</header>
+
+<main>
+
+    <div class="filters">
+
+        <select id="sheet"></select>
+
+        <select id="goal"></select>
+
+        <select id="status">
+
+            <option value="all">
+                جميع الحالات
+            </option>
+
+            <option value="good">
+                يحقق المستهدف
+            </option>
+
+            <option value="warn">
+                دون المستهدف بقليل
+            </option>
+
+            <option value="bad">
+                دون المستهدف بكثير
+            </option>
+
+            <option value="none">
+                غير متوفر
+            </option>
+
+        </select>
+
+        <input
+            id="search"
+            placeholder="بحث عن مؤشر...">
+
+        <button id="login">
+            تسجيل الدخول بحساب Google
+        </button>
+
+        <button id="logout" hidden>
+            تسجيل الخروج
+        </button>
+
+        <button id="refresh" disabled>
+            تحديث البيانات
+        </button>
+
+        <button onclick="window.print()">
+            طباعة التقرير
+        </button>
+
+    </div>
+
+    <p id="message" role="status"></p>
+
+    <div class="stats" id="stats"></div>
+
+    <section class="panel">
+
+        <h2>نسبة تحقق المستهدف</h2>
+
+        <div id="bars"></div>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>تفاصيل مؤشرات الأداء</h2>
+
+        <div class="scroll">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>م</th>
+                        <th>المؤشر</th>
+                        <th>النتيجة</th>
+                        <th>المستهدف</th>
+                        <th>نسبة التحقق</th>
+                        <th>الحالة</th>
+                        <th>التفاصيل</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="rows"></tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+<dialog id="detail">
+
+    <div id="detailBody"></div>
+
+    <button onclick="document.getElementById('detail').close()">
+        إغلاق
+    </button>
+
+</dialog>
+
+<footer>
+    لوحة متابعة المؤشرات الاستراتيجية |
+    للاستخدام الداخلي
+</footer>
+
+<script>
+
+// ============================
+// SETTINGS
+// ============================
+
+const API_URL =
+'https://script.google.com/macros/s/AKfycbwMgUT6i-bGIY6v-4l65OH15h86IxYdWp21jCePpiwzpVe-rPJWJZXNXMiG2TT3W6xt/exec';
+
+const CLIENT_ID =
+'PASTE_GOOGLE_OAUTH_CLIENT_ID_HERE';
+
+// ============================
+// VARIABLES
+// ============================
+
+const $ = id => document.getElementById(id);
+
+let data = [];
+let accessToken = '';
+let expiresAt = 0;
+let generation = 0;
+
+const colors = {
+    good: '#16804a',
+    warn: '#b68108',
+    bad: '#c93636',
+    none: '#64748b'
+};
+
+const labels = {
+    good: 'يحقق المستهدف',
+    warn: 'دون المستهدف بقليل',
+    bad: 'دون المستهدف بكثير',
+    none: 'غير متوفر'
+};
+
+// ============================
+// PERFORMANCE STATUS
+// ============================
+
+function state(r) {
+
+    if (r.achievement === null) {
+        return 'none';
+    }
+
+    if (r.achievement >= 90) {
+        return 'good';
+    }
+
+    if (r.achievement >= 60) {
+        return 'warn';
+    }
+
+    return 'bad';
+
+}
+
+function pct(r) {
+
+    return r.achievement === null
+        ? '—'
+        : r.achievement.toFixed(2) + '%';
+
+}
+
+// ============================
+// CREATE ELEMENTS
+// ============================
+
+function el(tag, text, parent) {
+
+    const n = document.createElement(tag);
+
+    if (text !== undefined) {
+        n.textContent = text;
+    }
+
+    if (parent) {
+        parent.append(n);
+    }
+
+    return n;
+
+}
+
+// ============================
+// FILTERS
+// ============================
+
+function options(id, values, all) {
+
+    const s = $(id);
+    const old = s.value;
+
+    s.replaceChildren();
+
+    if (all) {
+        s.add(new Option(all, 'all'));
+    }
+
+    values.forEach(v => {
+        s.add(new Option(v, v));
+    });
+
+    if ([...s.options].some(o => o.value === old)) {
+        s.value = old;
+    }
+
+}
+
+function goals() {
+
+    const values = [
+        ...new Set(
+            data
+            .filter(r => r.sheet === $('sheet').value)
+            .map(r => r.goal)
+        )
+    ].filter(Boolean);
+
+    options('goal', values, 'جميع الأهداف');
+
+}
+
+// ============================
+// RENDER DASHBOARD
+// ============================
+
+function render() {
+
+    const q = $('search').value.trim();
+
+    const rows = data.filter(r =>
+
+        r.sheet === $('sheet').value &&
+
+        (
+            $('goal').value === 'all' ||
+            r.goal === $('goal').value
+        ) &&
+
+        (
+            $('status').value === 'all' ||
+            state(r) === $('status').value
+        ) &&
+
+        r.name.includes(q)
+
+    );
+
+    ['stats', 'bars', 'rows'].forEach(id => {
+        $(id).replaceChildren();
+    });
+
+    // Statistics cards
+
+    const cards = [
+
+        [
+            'إجمالي المؤشرات',
+            rows.length,
+            '#14283e'
+        ],
+
+        ...Object.keys(labels).map(k => [
+
+            labels[k],
+
+            rows.filter(r => state(r) === k).length,
+
+            colors[k]
+
+        ])
+
+    ];
+
+    cards.forEach(([label, count, color]) => {
+
+        const b = el('div', undefined, $('stats'));
+
+        b.className = 'stat';
+
+        el('small', label, b);
+
+        el('strong', count, b).style.color = color;
+
+    });
+
+    // Charts and table
+
+    rows.forEach(r => {
+
+        const k = state(r);
+
+        const line = el(
+            'div',
+            undefined,
+            $('bars')
+        );
+
+        line.className = 'line';
+
+        el('span', r.name, line);
+
+        el('strong', pct(r), line)
+            .style.color = colors[k];
+
+        const bar = el(
+            'div',
+            undefined,
+            $('bars')
+        );
+
+        bar.className = 'bar';
+
+        const fill = el('span', undefined, bar);
+
+        fill.style.width = Math.max(
+            0,
+            Math.min(100, r.achievement ?? 0)
+        ) + '%';
+
+        fill.style.background = colors[k];
+
+        // Table row
+
+        const tr = el(
+            'tr',
+            undefined,
+            $('rows')
+        );
+
+        [
+            r.id,
+            r.name,
+            r.result || '—',
+            r.target || '—',
+            pct(r),
+            labels[k]
+
+        ].forEach((v, i) => {
+
+            const td = el('td', v, tr);
+
+            if (i >= 4) {
+                td.style.color = colors[k];
+            }
+
+        });
+
+        const button = el(
+            'button',
+            'عرض',
+            el('td', undefined, tr)
+        );
+
+        button.onclick = () => showDetails(r);
+
+    });
+
+    if (!rows.length) {
+
+        el(
+            'p',
+            'لا توجد مؤشرات مطابقة',
+            $('bars')
+        );
+
+    }
+
+}
+
+// ============================
+// KPI DETAILS
+// ============================
+
+function showDetails(r) {
+
+    const p = $('detailBody');
+
+    p.replaceChildren();
+
+    el('h2', r.name, p);
+
+    const details = [
+
+        ['الهدف الاستراتيجي', r.goal],
+        ['المحور', r.axis],
+        ['وحدة القياس', r.unit],
+        ['القطبية', r.polarity],
+        ['دورية القياس', r.frequency],
+        ['النتيجة', r.result],
+        ['المستهدف', r.target],
+        ['نسبة التحقق', pct(r)],
+        ['التسبيب', r.reason],
+        ['الإجراء التحسيني', r.action],
+        ['الملاحظات', r.notes]
+
+    ];
+
+    details.forEach(([label, value]) => {
+
+        el('strong', label, p);
+        el('p', value || '—', p);
+
+    });
+
+    $('detail').showModal();
+
+}
+
+// ============================
+// CLEAR DATA
+// ============================
+
+function clearData(message) {
+
+    generation++;
+
+    accessToken = '';
+    expiresAt = 0;
+    data = [];
+
+    [
+        'sheet',
+        'goal',
+        'stats',
+        'bars',
+        'rows',
+        'detailBody'
+
+    ].forEach(id => {
+
+        $(id).replaceChildren();
+
+    });
+
+    if ($('detail').open) {
+        $('detail').close();
+    }
+
+    $('refresh').disabled = true;
+    $('login').hidden = false;
+    $('logout').hidden = true;
+    $('message').textContent = message;
+
+}
+
+// ============================
+// LOAD GOOGLE SHEETS DATA
+// ============================
+
+async function load() {
+
+    if (!accessToken || Date.now() >= expiresAt) {
+
+        clearData(
+            'يرجى تسجيل الدخول بحساب Google المصرح له.'
+        );
+
+        return;
+
+    }
+
+    const request = ++generation;
+
+    $('message').textContent =
+        'جاري تحميل البيانات...';
+
+    try {
+
+        const response = await fetch(API_URL, {
+
+            method: 'POST',
+
+            headers: {
+                'Content-Type': 'text/plain;charset=UTF-8'
+            },
+
+            body: JSON.stringify({
+                accessToken: accessToken
+            }),
+
+            credentials: 'omit',
+            redirect: 'follow',
+            cache: 'no-store'
+
+        });
+
+        const result = await response.json();
+
+        if (request !== generation) return;
+
+        if (!result.ok) {
+
+            throw new Error(result.error);
+
+        }
+
+        data = result.data;
+
+        options(
+            'sheet',
+            [...new Set(data.map(r => r.sheet))]
+        );
+
+        goals();
+        render();
+
+        $('message').textContent =
+            'آخر تحديث: ' +
+            new Date().toLocaleString('ar-AE');
+
+    } catch (error) {
+
+        if (request === generation) {
+
+            clearData(
+                'تعذر تحميل البيانات. تحقق من صلاحيات الحساب وإعدادات النشر.'
+            );
+
+        }
+
+    }
+
+}
+
+// ============================
+// GOOGLE LOGIN
+// ============================
+
+$('login').onclick = () => {
+
+    if (!window.google?.accounts?.oauth2) {
+
+        $('message').textContent =
+            'تعذر تحميل تسجيل الدخول. أعد المحاولة.';
+
+        return;
+
+    }
+
+    if (CLIENT_ID.startsWith('PASTE_')) {
+
+        $('message').textContent =
+            'يرجى إعداد Google OAuth Client ID أولاً.';
+
+        return;
+
+    }
+
+    google.accounts.oauth2.initTokenClient({
+
+        client_id: CLIENT_ID,
+
+        scope:
+        'https://www.googleapis.com/auth/spreadsheets.readonly',
+
+        callback: r => {
+
+            if (r.error || !r.access_token) {
+
+                clearData('لم يتم تسجيل الدخول.');
+
+                return;
+
+            }
+
+            accessToken = r.access_token;
+
+            expiresAt =
+                Date.now() +
+                Number(r.expires_in || 3600) * 1000;
+
+            $('login').hidden = true;
+            $('logout').hidden = false;
+            $('refresh').disabled = false;
+
+            load();
+
+        },
+
+        error_callback: () => {
+
+            clearData('تعذر تسجيل الدخول.');
+
+        }
+
+    }).requestAccessToken({
+
+        prompt: 'select_account'
+
+    });
+
+};
+
+// ============================
+// LOGOUT
+// ============================
+
+$('logout').onclick = () => {
+
+    const token = accessToken;
+
+    clearData('تم تسجيل الخروج.');
+
+    if (token) {
+
+        google.accounts.oauth2.revoke(
+            token,
+            () => {}
+        );
+
+    }
+
+};
+
+// ============================
+// EVENT LISTENERS
+// ============================
+
+$('sheet').onchange = () => {
+
+    goals();
+    render();
+
+};
+
+$('goal').onchange = render;
+
+$('status').onchange = render;
+
+$('search').oninput = render;
+
+$('refresh').onclick = load;
+
+document.addEventListener('visibilitychange', () => {
+
+    if (accessToken && Date.now() >= expiresAt) {
+
+        clearData(
+            'انتهت صلاحية الجلسة. يرجى تسجيل الدخول مجدداً.'
+        );
+
+    }
+
+});
+
+clearData(
+    'يرجى تسجيل الدخول بحساب Google المصرح له.'
+);
+
+</script>
+
+</body>
+</html>
