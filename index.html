@@ -9,189 +9,575 @@
 <meta name="viewport"
 content="width=device-width, initial-scale=1.0">
 
-<title>لوحة المؤشرات الاستراتيجية</title>
+<title>المؤشرات الاستراتيجية | شرطة الشارقة</title>
 
-<link rel="icon" href="data:,">
+<link rel="icon" href="./sp.jpeg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+rel="stylesheet">
 
 <style>
 
-/* =========================
-   GENERAL STYLE
-========================= */
+/* =================================
+   GENERAL SETTINGS
+================================= */
+
+:root {
+    --primary: #193c30;
+    --primary-dark: #112c23;
+    --primary-light: #315b48;
+    --gold: #aa9b88;
+    --gold-light: #e7dfd4;
+    --background: #f4f6f5;
+    --white: #ffffff;
+    --text: #24372f;
+    --muted: #78837e;
+    --border: #e1e7e3;
+    --green: #218454;
+    --yellow: #bc8b28;
+    --red: #be4949;
+    --gray: #87928e;
+}
 
 * {
     box-sizing: border-box;
 }
 
-:root {
-    --navy: #10283e;
-    --gold: #b69a60;
-    --background: #f3f5f8;
-    --white: #ffffff;
-    --green: #16804a;
-    --yellow: #b68108;
-    --red: #c93636;
-    --gray: #64748b;
+html {
+    scroll-behavior: smooth;
 }
 
 body {
     margin: 0;
     background: var(--background);
-    color: var(--navy);
-    font-family: Tahoma, Arial, sans-serif;
+    color: var(--text);
+    font-family: 'IBM Plex Sans Arabic',
+                 Tahoma, Arial, sans-serif;
 }
 
-/* =========================
-   HEADER
-========================= */
-
-header {
-    background: var(--navy);
-    color: white;
-    padding: 30px;
-    border-bottom: 4px solid var(--gold);
+button,
+input,
+select {
+    font-family: inherit;
 }
 
-header h1 {
-    margin: 10px 0;
-    font-size: 26px;
+button {
+    cursor: pointer;
 }
 
-header p {
-    color: #d7c49d;
-    margin-bottom: 0;
-    font-size: 15px;
+button,
+select,
+input {
+    outline: none;
 }
 
-main {
-    max-width: 1600px;
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+/* =================================
+   OFFICIAL BRAND HEADER
+================================= */
+
+.official-header {
+    background: white;
+    border-bottom: 1px solid var(--border);
+}
+
+.top-accent {
+    height: 5px;
+    background: linear-gradient(
+        90deg,
+        #193c30 0%,
+        #193c30 70%,
+        #aa9b88 70%,
+        #aa9b88 100%
+    );
+}
+
+.brand-bar {
+    max-width: 1680px;
     margin: auto;
-    padding: 24px;
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
 }
 
-/* =========================
-   FILTERS
-========================= */
-
-.filters {
+.brand-identity {
     display: flex;
-    flex-wrap: wrap;
+    align-items: center;
+    gap: 22px;
+}
+
+.police-logo {
+    width: 105px;
+    height: 112px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.brand-divider {
+    width: 1px;
+    height: 70px;
+    background: #ddd6cc;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.brand-authority {
+    color: #948471;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.brand-text h2 {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 0;
+    line-height: 1.6;
+}
+
+.brand-english {
+    font-size: 12px;
+    color: #858e89;
+    letter-spacing: .3px;
+}
+
+.system-info {
+    display: flex;
     align-items: center;
     gap: 12px;
+}
+
+.system-icon {
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    background: #f1f5f2;
+    color: var(--primary);
+    border: 1px solid #e1e8e2;
+    border-radius: 12px;
+}
+
+.system-info strong {
+    display: block;
+    color: var(--primary);
+    font-size: 14px;
+}
+
+.system-info small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* =================================
+   DASHBOARD TITLE SECTION
+================================= */
+
+.dashboard-banner {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        110deg,
+        #112c23,
+        #193c30 65%,
+        #254c3b
+    );
+    border-bottom: 3px solid var(--gold);
+}
+
+.banner-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 1680px;
+    margin: auto;
+    padding: 32px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.banner-category {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #c6b9a6;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.banner-category span {
+    width: 20px;
+    height: 2px;
+    background: var(--gold);
+}
+
+.banner-title h1 {
+    margin: 8px 0 4px;
+    font-size: 32px;
+    font-weight: 600;
+    color: white;
+    letter-spacing: -.5px;
+}
+
+.banner-title p {
+    margin: 0;
+    color: #b7c8bf;
+    font-size: 13px;
+    letter-spacing: .7px;
+}
+
+.banner-date {
+    border-right: 2px solid #aa9b8870;
+    padding-right: 20px;
+    min-width: 175px;
+}
+
+.banner-date small {
+    display: block;
+    color: #aebfb6;
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.banner-date strong {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.banner-decoration {
+    position: absolute;
+    left: -90px;
+    top: -220px;
+    width: 550px;
+    height: 550px;
+    border: 1px solid #ffffff0e;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.banner-decoration::before,
+.banner-decoration::after {
+    content: "";
+    position: absolute;
+    inset: 40px;
+    border: 1px solid #ffffff0e;
+    border-radius: 50%;
+}
+
+.banner-decoration::after {
+    inset: 85px;
+}
+
+/* =================================
+   MAIN CONTENT
+================================= */
+
+main {
+    max-width: 1680px;
+    margin: auto;
+    padding: 28px 40px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.heading-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.heading-accent {
+    width: 4px;
+    height: 28px;
+    border-radius: 3px;
+    background: var(--gold);
+}
+
+.section-heading h2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--primary);
+    margin: 0;
+}
+
+.section-heading small {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+/* =================================
+   FILTER PANEL
+================================= */
+
+.filter-panel {
     background: white;
-    border: 1px solid #e1e6ec;
-    border-radius: 14px;
-    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 22px;
+}
+
+.filters {
+    display: grid;
+    grid-template-columns:
+        minmax(150px, 1.2fr)
+        minmax(150px, 1.2fr)
+        minmax(130px, 1fr)
+        minmax(150px, 1.2fr)
+        auto;
+    align-items: end;
+    gap: 14px;
+}
+
+.filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.filter-field label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
 }
 
 select,
-input,
-button {
-    font: inherit;
-    padding: 11px;
-    border: 1px solid #ccd4dd;
-    border-radius: 8px;
-    background: white;
-    color: inherit;
-}
-
-select {
-    max-width: 100%;
-}
-
 input {
-    flex: 1;
-    min-width: 160px;
+    width: 100%;
+    min-width: 0;
+    height: 43px;
+    border: 1px solid #dce3df;
+    border-radius: 7px;
+    padding: 8px 12px;
+    background: #fafbf9;
+    color: var(--text);
+    font-size: 13px;
 }
 
-button {
-    background: var(--navy);
+select:focus,
+input:focus {
+    border-color: var(--gold);
+    background: white;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.action-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    height: 43px;
+    border-radius: 7px;
+    padding: 0 15px;
+    background: var(--primary);
     color: white;
-    cursor: pointer;
-    transition: 0.2s;
+    border: 1px solid var(--primary);
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: .2s;
 }
 
-button:hover {
-    background: #254761;
-    transform: translateY(-2px);
+.action-button:hover {
+    background: var(--primary-light);
+}
+
+.action-button.secondary {
+    color: var(--primary);
+    background: white;
+    border-color: #dce3df;
+}
+
+.action-button.secondary:hover {
+    background: #f1f5f2;
 }
 
 button:disabled {
-    opacity: 0.5;
+    opacity: .55;
     cursor: not-allowed;
-    transform: none;
 }
 
-#message {
-    color: var(--gray);
-    font-size: 13px;
-    padding: 6px;
+.update-information {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    color: var(--muted);
+    font-size: 12px;
 }
 
-/* =========================
-   STATISTICS CARDS
-========================= */
+.connection-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+}
+
+.connection-dot.connected {
+    background: var(--green);
+}
+
+.connection-dot.failed {
+    background: var(--red);
+}
+
+/* =================================
+   STATISTICS
+================================= */
 
 .stats {
     display: grid;
     grid-template-columns:
-        repeat(auto-fit, minmax(150px, 1fr));
-    gap: 14px;
-    margin: 20px 0;
+        repeat(5, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
 }
 
-.stat {
+.stat-card {
+    position: relative;
     background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
     padding: 20px;
-    border: 1px solid #e1e6ec;
-    border-top: 4px solid var(--gold);
-    border-radius: 14px;
-    transition: 0.2s;
+    overflow: hidden;
+    transition: .25s;
 }
 
-.stat:hover {
+.stat-card::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 18px;
+    bottom: 18px;
+    width: 3px;
+    border-radius: 2px;
+    background: var(--stat-color);
+}
+
+.stat-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 8px 20px #0000000d;
+    box-shadow: 0 8px 22px #193c300b;
 }
 
-.stat small {
-    color: var(--gray);
+.stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.stat-label {
     font-size: 13px;
+    color: var(--muted);
+    font-weight: 500;
 }
 
-.stat strong {
+.stat-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    color: var(--stat-color);
+    background: var(--stat-bg);
+}
+
+.stat-number {
     display: block;
-    font-size: 36px;
-    margin-top: 12px;
+    font-size: 37px;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 13px 0 5px;
+    color: var(--stat-color);
+    font-variant-numeric: tabular-nums;
 }
 
-/* =========================
-   PANELS
-========================= */
+.stat-description {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+/* =================================
+   CONTENT PANELS
+================================= */
 
 .panel {
     background: white;
-    border: 1px solid #e1e6ec;
-    border-radius: 16px;
-    padding: 22px;
-    margin: 20px 0;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    margin: 24px 0;
 }
 
-.panel h2 {
-    font-size: 21px;
-    margin: 0 0 8px;
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 24px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #edf0ed;
 }
 
-.panel-description {
-    color: var(--gray);
-    font-size: 13px;
-    margin: 0 0 24px;
-    line-height: 1.8;
+.panel-header h2 {
+    font-size: 20px;
+    color: var(--primary);
+    margin: 0 0 4px;
+    font-weight: 600;
 }
 
-/* =========================
-   KPI GRID
-========================= */
+.panel-header p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.panel-icon {
+    width: 42px;
+    height: 42px;
+    background: #f4f6f3;
+    color: var(--primary);
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+/* =================================
+   KPI CARDS
+================================= */
 
 .kpi-grid {
     display: grid;
@@ -201,66 +587,77 @@ button:disabled {
 }
 
 .kpi-card {
+    position: relative;
     display: flex;
     flex-direction: column;
     min-width: 0;
-    background: #ffffff;
-    border: 1px solid #e1e6ec;
-    border-radius: 18px;
+    border: 1px solid #e0e6e1;
+    border-radius: 12px;
     padding: 18px;
-    box-shadow: 0 4px 15px #00000005;
-    transition: 0.25s;
+    background: white;
+    transition: .25s;
     overflow: hidden;
 }
 
 .kpi-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 25px #10283e12;
     border-color: var(--gold);
+    box-shadow: 0 8px 24px #193c3010;
+    transform: translateY(-3px);
+}
+
+.kpi-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
 }
 
 .kpi-department {
-    color: var(--gray);
+    font-size: 10px;
+    color: #78877e;
+    background: #f1f5f1;
+    padding: 5px 8px;
+    border-radius: 5px;
+}
+
+.kpi-id {
     font-size: 11px;
-    background: #f1f4f7;
-    border-radius: 6px;
-    padding: 6px 10px;
-    align-self: flex-start;
-    margin-bottom: 12px;
+    color: var(--gold);
+    white-space: nowrap;
 }
 
 .kpi-name {
-    font-size: 14px;
-    font-weight: bold;
-    line-height: 1.8;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.7;
     text-align: center;
-    min-height: 76px;
+    min-height: 85px;
     display: flex;
-    align-items: center;
     justify-content: center;
+    align-items: center;
+    margin: 10px 0 0;
 }
 
-/* =========================
-   SEMICIRCULAR GAUGE
-========================= */
+/* =================================
+   SEMICIRCLE GAUGES
+================================= */
 
 .gauge-container {
-    position: relative;
     width: 100%;
-    max-width: 260px;
-    margin: 0 auto;
+    max-width: 240px;
+    margin: auto;
 }
 
 .gauge-container svg {
+    display: block;
     width: 100%;
     height: auto;
-    display: block;
     overflow: visible;
 }
 
 .gauge-background {
     fill: none;
-    stroke: #e9edf2;
+    stroke: #edf1ee;
     stroke-width: 12;
     stroke-linecap: round;
 }
@@ -269,23 +666,31 @@ button:disabled {
     fill: none;
     stroke-width: 12;
     stroke-linecap: round;
-    transition: stroke-dasharray 0.6s ease;
+    animation: gaugeIn .8s ease;
+}
+
+@keyframes gaugeIn {
+    from {
+        opacity: 0;
+        stroke-dasharray: 0 100;
+    }
 }
 
 .gauge-value {
-    font-size: 29px;
-    font-weight: bold;
-    font-family: Tahoma, Arial, sans-serif;
+    font-size: 32px;
+    font-weight: 600;
+    font-family: 'IBM Plex Sans Arabic',
+                 Tahoma, sans-serif;
 }
 
 .gauge-label {
-    font-size: 10px;
-    fill: #64748b;
+    font-size: 11px;
+    fill: #849089;
 }
 
 .gauge-scale {
-    font-size: 9px;
-    fill: #94a3b8;
+    font-size: 10px;
+    fill: #8d9991;
 }
 
 .gauge-target {
@@ -295,217 +700,349 @@ button:disabled {
 }
 
 .kpi-status {
-    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
     font-size: 12px;
-    font-weight: bold;
-    padding: 8px 10px;
-    border-radius: 8px;
-    margin: 5px 0 15px;
+    font-weight: 600;
+    padding: 7px 8px;
+    border-radius: 6px;
+    margin: 3px 0 15px;
 }
 
-/* =========================
-   KPI RESULT AND TARGET
-========================= */
+.status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+/* =================================
+   ACTUAL AND TARGET VALUES
+================================= */
 
 .kpi-meta {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    border: 1px solid #e8ede9;
+    background: #e8ede9;
+    border-radius: 8px;
+    overflow: hidden;
     margin-top: auto;
 }
 
-.kpi-meta div {
-    background: #f4f6f9;
+.kpi-meta > div {
+    background: #f8faf8;
     padding: 12px 6px;
-    border-radius: 10px;
     text-align: center;
 }
 
 .kpi-meta small {
     display: block;
-    color: var(--gray);
+    color: var(--muted);
     font-size: 11px;
-    margin-bottom: 8px;
+    margin-bottom: 5px;
 }
 
 .kpi-meta strong {
     display: block;
-    color: var(--navy);
-    font-size: 16px;
+    color: var(--primary);
+    font-size: 19px;
+    font-weight: 600;
     overflow-wrap: anywhere;
 }
 
 .kpi-button {
     width: 100%;
-    margin-top: 14px;
-    padding: 10px;
-    background: transparent;
-    color: var(--navy);
-    border: 1px solid #dce3ea;
+    margin-top: 13px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    color: var(--primary);
+    background: white;
+    border: 1px solid #dce4de;
+    border-radius: 7px;
+    padding: 9px;
     font-size: 12px;
-    border-radius: 9px;
+    font-weight: 500;
+    transition: .2s;
 }
 
 .kpi-button:hover {
-    background: var(--navy);
+    background: var(--primary);
     color: white;
+    border-color: var(--primary);
 }
 
-/* =========================
-   TARGET LEGEND
-========================= */
+/* =================================
+   CHART LEGEND
+================================= */
 
 .legend {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 18px;
-    margin: 22px 0 0;
-    font-size: 12px;
-    color: var(--gray);
+    gap: 22px;
+    margin: 24px 0 0;
+    padding-top: 20px;
+    border-top: 1px solid #edf0ed;
 }
 
 .legend-item {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 7px;
+    color: var(--muted);
+    font-size: 11px;
 }
 
 .legend-dot {
-    width: 10px;
-    height: 10px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
 }
 
 .legend-target {
-    width: 4px;
-    height: 15px;
+    width: 3px;
+    height: 14px;
     background: var(--gold);
-    border-radius: 3px;
+    border-radius: 2px;
 }
 
-/* =========================
-   TABLE
-========================= */
+/* =================================
+   DATA TABLE
+================================= */
 
 .scroll {
     overflow-x: auto;
-    border-radius: 10px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
 }
 
 table {
-    border-collapse: collapse;
     width: 100%;
-    min-width: 900px;
+    min-width: 1000px;
+    border-collapse: collapse;
 }
 
 th,
 td {
     text-align: right;
-    padding: 14px;
-    border-bottom: 1px solid #e8edf2;
+    padding: 14px 16px;
     vertical-align: middle;
+    border-bottom: 1px solid #edf0ed;
     font-size: 13px;
 }
 
 th {
-    background: var(--navy);
+    background: var(--primary);
     color: white;
-    font-weight: bold;
+    font-weight: 500;
+    font-size: 12px;
     white-space: nowrap;
 }
 
 td {
-    white-space: pre-line;
     line-height: 1.8;
+}
+
+td:nth-child(3) {
+    min-width: 250px;
 }
 
 tbody tr:nth-child(even) {
-    background: #fafbfd;
+    background: #fafbfa;
 }
 
 tbody tr:hover {
-    background: #f0f4f8;
+    background: #f0f5f1;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.table-status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 5px;
+    white-space: nowrap;
+    font-size: 11px;
+    font-weight: 500;
 }
 
 .table-button {
-    padding: 7px 15px;
+    background: white;
+    color: var(--primary);
+    border: 1px solid #dce4de;
+    padding: 6px 15px;
+    border-radius: 6px;
     font-size: 12px;
+    transition: .2s;
 }
 
-/* =========================
-   DETAILS WINDOW
-========================= */
+.table-button:hover {
+    background: var(--primary);
+    color: white;
+}
+
+/* =================================
+   DETAILS DIALOG
+================================= */
 
 dialog {
-    border: 0;
-    border-radius: 18px;
-    max-width: 650px;
-    max-height: 85vh;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    max-width: 700px;
     width: 92%;
-    padding: 25px;
-    color: var(--navy);
-    box-shadow: 0 20px 60px #0003;
+    max-height: 85vh;
+    padding: 0;
+    background: white;
+    color: var(--text);
+    box-shadow: 0 20px 80px #0003;
 }
 
 dialog::backdrop {
-    background: #10283e99;
-    backdrop-filter: blur(3px);
+    background: #112c2380;
+    backdrop-filter: blur(4px);
 }
 
-#detailBody h2 {
-    font-size: 20px;
+.dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 20px 24px;
+    background: var(--primary);
+    color: white;
+    border-bottom: 3px solid var(--gold);
+}
+
+.dialog-header h3 {
+    font-size: 17px;
+    font-weight: 500;
+    margin: 0;
+}
+
+.dialog-close {
+    width: 32px;
+    height: 32px;
+    border: 1px solid #ffffff30;
+    background: #ffffff10;
+    color: white;
+    border-radius: 7px;
+    font-size: 22px;
+}
+
+.dialog-body {
+    padding: 24px;
+}
+
+.dialog-body h2 {
+    color: var(--primary);
+    font-size: 19px;
+    font-weight: 600;
     line-height: 1.8;
-    margin: 0 0 22px;
+    margin: 0 0 20px;
 }
 
-#detailBody strong {
-    font-size: 13px;
+.detail-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    gap: 12px;
 }
 
-#detailBody p {
-    background: #f3f5f8;
-    padding: 12px;
+.detail-item {
+    background: #f6f8f5;
+    border: 1px solid #e7ece7;
     border-radius: 8px;
-    line-height: 1.8;
+    padding: 14px;
+}
+
+.detail-item small {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.detail-item strong {
+    display: block;
     font-size: 14px;
-    margin: 6px 0 16px;
-    white-space: pre-wrap;
+    line-height: 1.8;
+    font-weight: 500;
+    overflow-wrap: anywhere;
 }
 
-.close-button {
-    width: 100%;
+.detail-item.full {
+    grid-column: 1 / -1;
 }
 
-/* =========================
-   EMPTY STATE
-========================= */
+/* =================================
+   EMPTY AND LOADING STATES
+================================= */
 
 .empty-state {
     grid-column: 1 / -1;
-    color: var(--gray);
+    padding: 45px 20px;
     text-align: center;
-    padding: 40px;
-    background: #f8fafc;
-    border-radius: 12px;
+    background: #f8faf8;
+    color: var(--muted);
+    border: 1px dashed #dce5de;
+    border-radius: 10px;
+    font-size: 14px;
 }
 
-/* =========================
+/* =================================
    FOOTER
-========================= */
+================================= */
 
 footer {
-    text-align: center;
-    color: var(--gray);
-    padding: 25px;
-    font-size: 12px;
+    border-top: 1px solid var(--border);
+    background: white;
+    margin-top: 25px;
 }
 
-/* =========================
-   RESPONSIVE DESIGN
-========================= */
+.footer-inner {
+    max-width: 1680px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px 40px;
+}
 
-@media (max-width: 1250px) {
+.footer-title {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.footer-caption {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 1300px) {
+
+    .filters {
+        grid-template-columns:
+            repeat(4, minmax(0, 1fr));
+    }
+
+    .action-buttons {
+        grid-column: 1 / -1;
+    }
 
     .kpi-grid {
         grid-template-columns:
@@ -514,132 +1051,262 @@ footer {
 
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
+
+    main {
+        padding: 22px;
+    }
+
+    .brand-bar,
+    .banner-inner {
+        padding-right: 22px;
+        padding-left: 22px;
+    }
+
+    .stats {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
 
     .kpi-grid {
         grid-template-columns:
             repeat(2, minmax(0, 1fr));
+    }
+
+    .filters {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .system-info {
+        display: none;
     }
 
 }
 
 @media (max-width: 600px) {
 
-    main {
-        padding: 12px;
-    }
-
-    header {
-        padding: 22px;
-    }
-
-    header h1 {
-        font-size: 21px;
-    }
-
-    header p {
-        font-size: 12px;
-    }
-
-    .filters {
-        padding: 14px;
-    }
-
-    .filters select,
-    .filters input,
-    .filters button {
-        width: 100%;
-    }
-
-    .stats {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
-    }
-
-    .stat {
+    .brand-bar {
         padding: 15px;
     }
 
-    .stat strong {
-        font-size: 28px;
+    .brand-identity {
+        gap: 12px;
     }
 
-    .stat small {
+    .police-logo {
+        width: 67px;
+        height: 76px;
+    }
+
+    .brand-divider {
+        height: 50px;
+    }
+
+    .brand-authority {
+        font-size: 10px;
+    }
+
+    .brand-text h2 {
+        font-size: 16px;
+    }
+
+    .brand-english {
+        font-size: 9px;
+        letter-spacing: 0;
+    }
+
+    .banner-inner {
+        padding: 23px 17px;
+    }
+
+    .banner-category {
+        font-size: 10px;
+    }
+
+    .banner-title h1 {
+        font-size: 25px;
+    }
+
+    .banner-title p {
+        font-size: 10px;
+        letter-spacing: 0;
+    }
+
+    .banner-date {
+        display: none;
+    }
+
+    main {
+        padding: 14px;
+    }
+
+    .filter-panel {
+        padding: 14px;
+    }
+
+    .filters {
+        gap: 10px;
+    }
+
+    .filter-field label {
         font-size: 11px;
     }
 
-    .panel {
-        padding: 13px;
+    select,
+    input {
+        font-size: 11px;
     }
 
-    .panel h2 {
-        font-size: 18px;
+    .action-buttons {
+        width: 100%;
     }
 
-    .kpi-grid {
+    .action-button {
+        flex: 1;
+        font-size: 11px;
+        padding: 0 8px;
+    }
+
+    .section-heading h2,
+    .panel-header h2 {
+        font-size: 17px;
+    }
+
+    .stats {
         grid-template-columns:
             repeat(2, minmax(0, 1fr));
         gap: 10px;
     }
 
+    .stat-card {
+        padding: 13px;
+    }
+
+    .stat-card:first-child {
+        grid-column: 1 / -1;
+    }
+
+    .stat-icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    .stat-label {
+        font-size: 11px;
+    }
+
+    .stat-number {
+        font-size: 29px;
+    }
+
+    .stat-description {
+        font-size: 10px;
+    }
+
+    .panel {
+        padding: 12px;
+    }
+
+    .panel-header {
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+
+    .panel-header p {
+        font-size: 10px;
+    }
+
+    .panel-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .kpi-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
     .kpi-card {
         padding: 10px;
-        border-radius: 12px;
+        border-radius: 9px;
     }
 
     .kpi-name {
         font-size: 11px;
-        min-height: 90px;
-        line-height: 1.7;
+        min-height: 95px;
     }
 
     .kpi-department {
         font-size: 9px;
-        padding: 5px;
+        padding: 4px;
+    }
+
+    .kpi-id {
+        font-size: 9px;
     }
 
     .kpi-status {
         font-size: 10px;
-        padding: 7px 4px;
     }
 
-    .kpi-meta {
-        gap: 5px;
-    }
-
-    .kpi-meta strong {
-        font-size: 13px;
+    .kpi-meta > div {
+        padding: 9px 3px;
     }
 
     .kpi-meta small {
-        font-size: 10px;
+        font-size: 9px;
+    }
+
+    .kpi-meta strong {
+        font-size: 14px;
     }
 
     .kpi-button {
         font-size: 10px;
-        padding: 9px 4px;
     }
 
     .legend {
-        font-size: 10px;
         gap: 10px;
+    }
+
+    .legend-item {
+        font-size: 10px;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        text-align: center;
+        gap: 7px;
+        padding: 18px;
+    }
+
+    .detail-grid {
+        grid-template-columns: 1fr;
     }
 
 }
 
 @media (max-width: 350px) {
 
-    .kpi-grid {
+    .kpi-grid,
+    .filters {
         grid-template-columns: 1fr;
     }
 
 }
 
-/* =========================
-   PRINT
-========================= */
+/* =================================
+   PRINT SETTINGS
+================================= */
 
 @media print {
+
+    @page {
+        size: A4 landscape;
+        margin: 10mm;
+    }
 
     body {
         background: white;
@@ -647,31 +1314,37 @@ footer {
         -webkit-print-color-adjust: exact;
     }
 
-    .filters,
-    button,
-    footer,
-    #message {
-        display: none;
-    }
-
     main {
         padding: 0;
     }
 
+    .filter-panel,
+    button,
+    footer,
+    dialog {
+        display: none !important;
+    }
+
+    .brand-bar,
+    .banner-inner {
+        padding: 15px;
+    }
+
     .kpi-grid {
         grid-template-columns:
-            repeat(3, minmax(0, 1fr));
+            repeat(4, minmax(0, 1fr));
+    }
+
+    .stats {
+        grid-template-columns:
+            repeat(5, minmax(0, 1fr));
     }
 
     .kpi-card,
-    .stat,
+    .stat-card,
     tr {
         break-inside: avoid;
         box-shadow: none;
-    }
-
-    .scroll {
-        overflow: visible;
     }
 
     table {
@@ -681,7 +1354,21 @@ footer {
     th,
     td {
         font-size: 10px;
-        padding: 7px;
+        padding: 8px;
+    }
+
+    .scroll {
+        overflow: visible;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
     }
 
 }
@@ -692,101 +1379,356 @@ footer {
 
 <body>
 
-<!-- ======================
-     HEADER
-======================= -->
+<!-- =================================
+     OFFICIAL HEADER
+================================== -->
 
-<header>
+<header class="official-header">
 
-    <h1>لوحة الأداء الاستراتيجي</h1>
+    <div class="top-accent"></div>
 
-    <p>لوحة متابعة المؤشرات الاستراتيجية</p>
+    <div class="brand-bar">
 
-</header>
+        <div class="brand-identity">
 
-<main>
+            <img
+                src="./sp.jpeg"
+                class="police-logo"
+                alt="شعار القيادة العامة لشرطة الشارقة">
 
-    <!-- FILTERS -->
+            <div class="brand-divider"></div>
 
-    <div class="filters">
+            <div class="brand-text">
 
-        <select id="sheet"
-                aria-label="الإدارة">
+                <span class="brand-authority">
+                    القيادة العامة لشرطة الشارقة
+                </span>
 
-            <option value="all">
-                جميع الإدارات
-            </option>
+                <h2>
+                    إدارة شرطة المنطقة الشرقية
+                </h2>
 
-        </select>
+                <span class="brand-english">
+                    Eastern Region Police Department
+                </span>
 
-        <select id="goal"
-                aria-label="الهدف الاستراتيجي">
+            </div>
 
-            <option value="all">
-                جميع الأهداف
-            </option>
+        </div>
 
-        </select>
+        <div class="system-info">
 
-        <select id="status"
-                aria-label="حالة المؤشر">
+            <div class="system-icon">
 
-            <option value="all">
-                جميع الحالات
-            </option>
+                <svg width="23" height="23"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.6">
 
-            <option value="good">
-                يحقق المستهدف
-            </option>
+                    <path d="M3 3v18h18"/>
+                    <path d="M7 15l4-5 4 3 6-7"/>
+                    <path d="M17 6h4v4"/>
 
-            <option value="warn">
-                بحاجة إلى متابعة
-            </option>
+                </svg>
 
-            <option value="bad">
-                بحاجة إلى إجراء عاجل
-            </option>
+            </div>
 
-            <option value="none">
-                غير متوفر
-            </option>
+            <div>
 
-        </select>
+                <strong>
+                    منظومة الأداء المؤسسي
+                </strong>
 
-        <input
-            type="search"
-            id="search"
-            placeholder="بحث عن مؤشر..."
-            aria-label="بحث عن مؤشر">
+                <small>
+                    Performance Management System
+                </small>
 
-        <button id="refresh">
-            تحديث البيانات
-        </button>
+            </div>
 
-        <button onclick="window.print()">
-            طباعة التقرير
-        </button>
+        </div>
 
     </div>
 
-    <p id="message" role="status">
-        جاري تحميل البيانات...
-    </p>
+</header>
 
-    <!-- STATISTICS -->
+<!-- =================================
+     DASHBOARD TITLE
+================================== -->
+
+<section class="dashboard-banner">
+
+    <div class="banner-decoration"></div>
+
+    <div class="banner-inner">
+
+        <div class="banner-title">
+
+            <div class="banner-category">
+
+                <span></span>
+
+                التخطيط الاستراتيجي وقياس الأداء
+
+            </div>
+
+            <h1>
+                المؤشرات الاستراتيجية
+            </h1>
+
+            <p>
+                Strategic Performance Dashboard
+            </p>
+
+        </div>
+
+        <div class="banner-date">
+
+            <small>تاريخ اليوم</small>
+
+            <strong id="todayDate">—</strong>
+
+        </div>
+
+    </div>
+
+</section>
+
+<main>
+
+    <!-- =================================
+         FILTERS
+    ================================== -->
+
+    <section class="filter-panel">
+
+        <div class="section-heading">
+
+            <div class="heading-title">
+
+                <span class="heading-accent"></span>
+
+                <div>
+
+                    <h2>تصفية البيانات</h2>
+
+                    <small>
+                        تحديد نطاق عرض مؤشرات الأداء
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="filters">
+
+            <div class="filter-field">
+
+                <label for="sheet">
+                    الإدارة / السنة
+                </label>
+
+                <select id="sheet">
+
+                    <option value="all">
+                        جميع الإدارات
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="filter-field">
+
+                <label for="goal">
+                    الهدف الاستراتيجي
+                </label>
+
+                <select id="goal">
+
+                    <option value="all">
+                        جميع الأهداف
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="filter-field">
+
+                <label for="status">
+                    حالة الأداء
+                </label>
+
+                <select id="status">
+
+                    <option value="all">
+                        جميع الحالات
+                    </option>
+
+                    <option value="good">
+                        يحقق المستهدف
+                    </option>
+
+                    <option value="warn">
+                        بحاجة إلى متابعة
+                    </option>
+
+                    <option value="bad">
+                        بحاجة إلى إجراء عاجل
+                    </option>
+
+                    <option value="none">
+                        غير متوفر
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="filter-field">
+
+                <label for="search">
+                    البحث عن مؤشر
+                </label>
+
+                <input
+                    type="search"
+                    id="search"
+                    placeholder="اسم المؤشر...">
+
+            </div>
+
+            <div class="action-buttons">
+
+                <button
+                    id="refresh"
+                    class="action-button">
+
+                    <svg width="16" height="16"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8">
+
+                        <path d="M20 7v5h-5"/>
+                        <path d="M4 17v-5h5"/>
+                        <path d="M5 9a8 8 0 0 1 13-4l2 3"/>
+                        <path d="M19 15a8 8 0 0 1-13 4l-2-3"/>
+
+                    </svg>
+
+                    تحديث
+
+                </button>
+
+                <button
+                    class="action-button secondary"
+                    onclick="window.print()">
+
+                    <svg width="16" height="16"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8">
+
+                        <path d="M6 9V3h12v6"/>
+                        <path d="M6 18H3v-9h18v9h-3"/>
+                        <path d="M6 14h12v8H6z"/>
+
+                    </svg>
+
+                    طباعة
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="update-information">
+
+            <span
+                id="connectionDot"
+                class="connection-dot">
+            </span>
+
+            <span id="message" role="status">
+
+                جاري تحميل البيانات...
+
+            </span>
+
+        </div>
+
+    </section>
+
+    <!-- =================================
+         PERFORMANCE OVERVIEW
+    ================================== -->
+
+    <div class="section-heading">
+
+        <div class="heading-title">
+
+            <span class="heading-accent"></span>
+
+            <div>
+
+                <h2>ملخص الأداء الاستراتيجي</h2>
+
+                <small>
+                    نظرة عامة على حالة المؤشرات
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
 
     <div class="stats" id="stats"></div>
 
-    <!-- KPI CARDS -->
+    <!-- =================================
+         KPI GAUGES
+    ================================== -->
 
     <section class="panel">
 
-        <h2>نسبة تحقق المؤشرات</h2>
+        <div class="panel-header">
 
-        <p class="panel-description">
-            عرض مستوى الأداء لكل مؤشر مقارنة
-            بالمستهدف المحدد
-        </p>
+            <div>
+
+                <h2>
+                    مؤشرات الأداء الاستراتيجي
+                </h2>
+
+                <p>
+                    نسب التحقق مقارنة بالمستهدفات المحددة
+                </p>
+
+            </div>
+
+            <div class="panel-icon">
+
+                <svg width="23" height="23"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.6">
+
+                    <path d="M3 3v18h18"/>
+                    <path d="M7 17V12"/>
+                    <path d="M12 17V7"/>
+                    <path d="M17 17V4"/>
+
+                </svg>
+
+            </div>
+
+        </div>
 
         <div id="bars" class="kpi-grid"></div>
 
@@ -795,7 +1737,7 @@ footer {
             <div class="legend-item">
 
                 <span class="legend-dot"
-                      style="background:#16804a">
+                      style="background:#218454">
                 </span>
 
                 90% فأعلى
@@ -805,7 +1747,7 @@ footer {
             <div class="legend-item">
 
                 <span class="legend-dot"
-                      style="background:#b68108">
+                      style="background:#bc8b28">
                 </span>
 
                 من 60% إلى أقل من 90%
@@ -815,7 +1757,7 @@ footer {
             <div class="legend-item">
 
                 <span class="legend-dot"
-                      style="background:#c93636">
+                      style="background:#be4949">
                 </span>
 
                 أقل من 60%
@@ -834,15 +1776,45 @@ footer {
 
     </section>
 
-    <!-- DATA TABLE -->
+    <!-- =================================
+         DATA TABLE
+    ================================== -->
 
     <section class="panel">
 
-        <h2>تفاصيل مؤشرات الأداء</h2>
+        <div class="panel-header">
 
-        <p class="panel-description">
-            النتائج والمستهدفات ونسب التحقق
-        </p>
+            <div>
+
+                <h2>
+                    التقرير التفصيلي للمؤشرات
+                </h2>
+
+                <p>
+                    النتائج الفعلية والمستهدفات وحالة الأداء
+                </p>
+
+            </div>
+
+            <div class="panel-icon">
+
+                <svg width="22" height="22"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.6">
+
+                    <rect x="3" y="3"
+                          width="18" height="18"
+                          rx="2"/>
+
+                    <path d="M3 9h18M3 15h18M10 3v18"/>
+
+                </svg>
+
+            </div>
+
+        </div>
 
         <div class="scroll">
 
@@ -854,17 +1826,17 @@ footer {
 
                         <th>م</th>
 
-                        <th>الإدارة</th>
+                        <th>الإدارة / السنة</th>
 
-                        <th>المؤشر</th>
+                        <th>المؤشر الاستراتيجي</th>
 
-                        <th>النتيجة</th>
+                        <th>النتيجة الفعلية</th>
 
                         <th>المستهدف</th>
 
                         <th>نسبة التحقق</th>
 
-                        <th>الحالة</th>
+                        <th>حالة الأداء</th>
 
                         <th>التفاصيل</th>
 
@@ -882,33 +1854,61 @@ footer {
 
 </main>
 
-<!-- DETAILS DIALOG -->
+<!-- =================================
+     DETAILS DIALOG
+================================== -->
 
 <dialog id="detail">
 
-    <div id="detailBody"></div>
+    <div class="dialog-header">
 
-    <button
-        class="close-button"
-        onclick="document.getElementById('detail').close()">
+        <h3>تفاصيل المؤشر الاستراتيجي</h3>
 
-        إغلاق
+        <button
+            class="dialog-close"
+            aria-label="إغلاق"
+            onclick="document.getElementById('detail').close()">
 
-    </button>
+            ×
+
+        </button>
+
+    </div>
+
+    <div class="dialog-body" id="detailBody"></div>
 
 </dialog>
 
+<!-- =================================
+     FOOTER
+================================== -->
+
 <footer>
 
-    لوحة متابعة المؤشرات الاستراتيجية
+    <div class="footer-inner">
+
+        <div class="footer-title">
+
+            القيادة العامة لشرطة الشارقة
+            | إدارة شرطة المنطقة الشرقية
+
+        </div>
+
+        <div class="footer-caption">
+
+            منظومة متابعة المؤشرات الاستراتيجية
+
+        </div>
+
+    </div>
 
 </footer>
 
 <script>
 
-/* =========================
+/* =================================
    APPS SCRIPT CONNECTION
-========================= */
+================================= */
 
 const API_URL =
 'https://script.google.com/macros/s/AKfycbwMgUT6i-bGIY6v-4l65OH15h86IxYdWp21jCePpiwzpVe-rPJWJZXNXMiG2TT3W6xt/exec';
@@ -917,19 +1917,38 @@ const $ = id => document.getElementById(id);
 
 let data = [];
 
-/* =========================
-   COLORS AND STATUS
-========================= */
+/* =================================
+   CURRENT DATE
+================================= */
+
+$('todayDate').textContent =
+    new Intl.DateTimeFormat('ar-AE', {
+
+        day: 'numeric',
+
+        month: 'long',
+
+        year: 'numeric',
+
+        timeZone: 'Asia/Dubai'
+
+    }).format(new Date());
+
+/* =================================
+   PERFORMANCE CONFIGURATION
+================================= */
 
 const colors = {
 
-    good: '#16804a',
+    total: '#193c30',
 
-    warn: '#b68108',
+    good: '#218454',
 
-    bad: '#c93636',
+    warn: '#bc8b28',
 
-    none: '#64748b'
+    bad: '#be4949',
+
+    none: '#87928e'
 
 };
 
@@ -944,6 +1963,49 @@ const labels = {
     none: 'غير متوفر'
 
 };
+
+const icons = {
+
+    total: `
+        <path d="M3 3v18h18"/>
+        <path d="M7 17V12M12 17V7M17 17V4"/>
+    `,
+
+    good: `
+        <circle cx="12" cy="12" r="9"/>
+        <path d="m8 12 3 3 5-6"/>
+    `,
+
+    warn: `
+        <path d="m12 3 10 18H2L12 3Z"/>
+        <path d="M12 9v4M12 17h.01"/>
+    `,
+
+    bad: `
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 7v6M12 17h.01"/>
+    `,
+
+    none: `
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M8 12h8"/>
+    `
+
+};
+
+/* =================================
+   HELPERS
+================================= */
+
+function displayValue(value) {
+
+    return value === null ||
+           value === undefined ||
+           value === ''
+        ? '—'
+        : String(value);
+
+}
 
 function achievement(r) {
 
@@ -970,15 +2032,21 @@ function state(r) {
     const value = achievement(r);
 
     if (value === null) {
+
         return 'none';
+
     }
 
     if (value >= 90) {
+
         return 'good';
+
     }
 
     if (value >= 60) {
+
         return 'warn';
+
     }
 
     return 'bad';
@@ -994,20 +2062,6 @@ function pct(r) {
         : value.toFixed(2) + '%';
 
 }
-
-function displayValue(value) {
-
-    return value === null ||
-           value === undefined ||
-           value === ''
-        ? '—'
-        : String(value);
-
-}
-
-/* =========================
-   ELEMENT HELPER
-========================= */
 
 function el(tag, text, parent) {
 
@@ -1032,16 +2086,24 @@ function el(tag, text, parent) {
 function svgEl(tag, attributes, parent) {
 
     const node = document.createElementNS(
+
         'http://www.w3.org/2000/svg',
+
         tag
+
     );
 
     Object.entries(attributes).forEach(
+
         ([key, value]) => {
 
-            node.setAttribute(key, String(value));
+            node.setAttribute(
+                key,
+                String(value)
+            );
 
         }
+
     );
 
     if (parent) {
@@ -1054,15 +2116,15 @@ function svgEl(tag, attributes, parent) {
 
 }
 
-/* =========================
+/* =================================
    FILTER OPTIONS
-========================= */
+================================= */
 
 function options(id, values, allLabel) {
 
     const select = $(id);
 
-    const oldValue = select.value;
+    const previous = select.value;
 
     select.replaceChildren();
 
@@ -1083,12 +2145,16 @@ function options(id, values, allLabel) {
     });
 
     if (
+
         [...select.options].some(
-            option => option.value === oldValue
+
+            option => option.value === previous
+
         )
+
     ) {
 
-        select.value = oldValue;
+        select.value = previous;
 
     }
 
@@ -1113,16 +2179,132 @@ function goals() {
     ].filter(Boolean);
 
     options(
+
         'goal',
+
         values,
+
         'جميع الأهداف'
+
     );
 
 }
 
-/* =========================
-   CREATE SEMICIRCLE GAUGE
-========================= */
+/* =================================
+   STATISTICS CARDS
+================================= */
+
+function createStat(key, label, count, description) {
+
+    const card = el(
+
+        'div',
+
+        undefined,
+
+        $('stats')
+
+    );
+
+    card.className = 'stat-card';
+
+    card.style.setProperty(
+
+        '--stat-color',
+
+        colors[key]
+
+    );
+
+    card.style.setProperty(
+
+        '--stat-bg',
+
+        colors[key] + '12'
+
+    );
+
+    const top = el(
+
+        'div',
+
+        undefined,
+
+        card
+
+    );
+
+    top.className = 'stat-top';
+
+    const title = el(
+
+        'span',
+
+        label,
+
+        top
+
+    );
+
+    title.className = 'stat-label';
+
+    const icon = el(
+
+        'div',
+
+        undefined,
+
+        top
+
+    );
+
+    icon.className = 'stat-icon';
+
+    icon.innerHTML = `
+
+        <svg width="21" height="21"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.6"
+             stroke-linecap="round"
+             stroke-linejoin="round">
+
+            ${icons[key]}
+
+        </svg>
+
+    `;
+
+    const number = el(
+
+        'strong',
+
+        count,
+
+        card
+
+    );
+
+    number.className = 'stat-number';
+
+    const caption = el(
+
+        'div',
+
+        description,
+
+        card
+
+    );
+
+    caption.className = 'stat-description';
+
+}
+
+/* =================================
+   SEMICIRCLE GAUGE
+================================= */
 
 function createGauge(r, parent, maxScale) {
 
@@ -1131,9 +2313,13 @@ function createGauge(r, parent, maxScale) {
     const k = state(r);
 
     const container = el(
+
         'div',
+
         undefined,
+
         parent
+
     );
 
     container.className = 'gauge-container';
@@ -1144,11 +2330,10 @@ function createGauge(r, parent, maxScale) {
 
         role: 'img',
 
-        'aria-label': 'نسبة التحقق ' + pct(r)
+        'aria-label':
+            'نسبة التحقق ' + pct(r)
 
     }, container);
-
-    // Semicircle background
 
     const arcPath =
         'M 25 105 A 85 85 0 0 1 195 105';
@@ -1161,13 +2346,22 @@ function createGauge(r, parent, maxScale) {
 
     }, svg);
 
-    // Actual achievement arc
-
     const progress = value === null
+
         ? 0
+
         : Math.max(
+
             0,
-            Math.min(100, value / maxScale * 100)
+
+            Math.min(
+
+                100,
+
+                value / maxScale * 100
+
+            )
+
         );
 
     if (progress > 0) {
@@ -1189,56 +2383,34 @@ function createGauge(r, parent, maxScale) {
 
     }
 
-    // Gold reference target at 100%
+    // 100% reference marker
 
-    const targetAngle =
+    const angle =
         Math.PI * (1 - 100 / maxScale);
 
-    const innerRadius = 76;
+    const cx = 110;
 
-    const outerRadius = 95;
-
-    const centerX = 110;
-
-    const centerY = 105;
-
-    const x1 =
-        centerX +
-        innerRadius * Math.cos(targetAngle);
-
-    const y1 =
-        centerY -
-        innerRadius * Math.sin(targetAngle);
-
-    const x2 =
-        centerX +
-        outerRadius * Math.cos(targetAngle);
-
-    const y2 =
-        centerY -
-        outerRadius * Math.sin(targetAngle);
+    const cy = 105;
 
     svgEl('line', {
 
-        x1: x1,
+        x1: cx + 76 * Math.cos(angle),
 
-        y1: y1,
+        y1: cy - 76 * Math.sin(angle),
 
-        x2: x2,
+        x2: cx + 95 * Math.cos(angle),
 
-        y2: y2,
+        y2: cy - 95 * Math.sin(angle),
 
         class: 'gauge-target'
 
     }, svg);
 
-    // Percentage in the center
-
-    const valueText = svgEl('text', {
+    const percentage = svgEl('text', {
 
         x: 110,
 
-        y: 88,
+        y: 86,
 
         'text-anchor': 'middle',
 
@@ -1250,11 +2422,9 @@ function createGauge(r, parent, maxScale) {
 
     }, svg);
 
-    valueText.textContent = pct(r);
+    percentage.textContent = pct(r);
 
-    // Target label
-
-    const labelText = svgEl('text', {
+    const caption = svgEl('text', {
 
         x: 110,
 
@@ -1266,18 +2436,17 @@ function createGauge(r, parent, maxScale) {
 
     }, svg);
 
-    labelText.textContent =
-        'المستهدف 100%';
-
-    // Scale minimum
+    caption.textContent = 'نسبة التحقق';
 
     const minimum = svgEl('text', {
 
         x: 25,
 
-        y: 128,
+        y: 129,
 
         'text-anchor': 'middle',
+
+        direction: 'ltr',
 
         class: 'gauge-scale'
 
@@ -1285,15 +2454,15 @@ function createGauge(r, parent, maxScale) {
 
     minimum.textContent = '0%';
 
-    // Scale maximum
-
     const maximum = svgEl('text', {
 
         x: 195,
 
-        y: 128,
+        y: 129,
 
         'text-anchor': 'middle',
+
+        direction: 'ltr',
 
         class: 'gauge-scale'
 
@@ -1303,52 +2472,86 @@ function createGauge(r, parent, maxScale) {
 
 }
 
-/* =========================
+/* =================================
    CREATE KPI CARD
-========================= */
+================================= */
 
 function createCard(r, maxScale) {
 
     const k = state(r);
 
     const card = el(
+
         'article',
+
         undefined,
+
         $('bars')
+
     );
 
     card.className = 'kpi-card';
 
-    // Department and year
+    const top = el(
+
+        'div',
+
+        undefined,
+
+        card
+
+    );
+
+    top.className = 'kpi-card-top';
 
     const department = el(
-        'div',
+
+        'span',
+
         displayValue(r.sheet),
-        card
+
+        top
+
     );
 
     department.className = 'kpi-department';
 
-    // Indicator name
+    const id = el(
+
+        'span',
+
+        '#' + displayValue(r.id),
+
+        top
+
+    );
+
+    id.className = 'kpi-id';
 
     const name = el(
+
         'div',
+
         displayValue(r.name),
+
         card
+
     );
 
     name.className = 'kpi-name';
 
-    // Semicircle gauge
-
     createGauge(r, card, maxScale);
 
-    // Performance status
+    // Status
 
     const status = el(
+
         'div',
-        labels[k],
+
+        undefined,
+
         card
+
     );
 
     status.className = 'kpi-status';
@@ -1356,52 +2559,88 @@ function createCard(r, maxScale) {
     status.style.color = colors[k];
 
     status.style.background =
-        colors[k] + '15';
+        colors[k] + '12';
 
-    // Actual result and target
+    const dot = el(
+
+        'span',
+
+        undefined,
+
+        status
+
+    );
+
+    dot.className = 'status-dot';
+
+    el('span', labels[k], status);
+
+    // Result and target
 
     const meta = el(
+
         'div',
+
         undefined,
+
         card
+
     );
 
     meta.className = 'kpi-meta';
 
     const resultBox = el(
+
         'div',
+
         undefined,
+
         meta
+
     );
 
     el('small', 'النتيجة الفعلية', resultBox);
 
     el(
+
         'strong',
+
         displayValue(r.result),
+
         resultBox
+
     );
 
     const targetBox = el(
+
         'div',
+
         undefined,
+
         meta
+
     );
 
     el('small', 'المستهدف', targetBox);
 
     el(
+
         'strong',
+
         displayValue(r.target),
+
         targetBox
+
     );
 
-    // Details button
-
     const button = el(
+
         'button',
-        'عرض التفاصيل',
+
+        'عرض تفاصيل المؤشر',
+
         card
+
     );
 
     button.className = 'kpi-button';
@@ -1410,18 +2649,22 @@ function createCard(r, maxScale) {
 
 }
 
-/* =========================
+/* =================================
    CREATE TABLE ROW
-========================= */
+================================= */
 
 function createTableRow(r) {
 
     const k = state(r);
 
     const tr = el(
+
         'tr',
+
         undefined,
+
         $('rows')
+
     );
 
     const values = [
@@ -1436,36 +2679,77 @@ function createTableRow(r) {
 
         displayValue(r.target),
 
-        pct(r),
-
-        labels[k]
+        pct(r)
 
     ];
 
     values.forEach((value, index) => {
 
-        const td = el('td', value, tr);
+        const td = el(
 
-        if (index === 5 || index === 6) {
+            'td',
+
+            value,
+
+            tr
+
+        );
+
+        if (index === 5) {
 
             td.style.color = colors[k];
 
-            td.style.fontWeight = 'bold';
+            td.style.fontWeight = '600';
 
         }
 
     });
 
-    const buttonCell = el(
+    const statusCell = el(
+
         'td',
+
         undefined,
+
         tr
+
+    );
+
+    const badge = el(
+
+        'span',
+
+        labels[k],
+
+        statusCell
+
+    );
+
+    badge.className = 'table-status';
+
+    badge.style.color = colors[k];
+
+    badge.style.background =
+        colors[k] + '12';
+
+    const buttonCell = el(
+
+        'td',
+
+        undefined,
+
+        tr
+
     );
 
     const button = el(
+
         'button',
+
         'عرض',
+
         buttonCell
+
     );
 
     button.className = 'table-button';
@@ -1474,14 +2758,16 @@ function createTableRow(r) {
 
 }
 
-/* =========================
-   MAIN RENDER FUNCTION
-========================= */
+/* =================================
+   RENDER DASHBOARD
+================================= */
 
 function render() {
 
     const query = $('search').value
+
         .trim()
+
         .toLowerCase();
 
     const rows = data.filter(r =>
@@ -1511,12 +2797,12 @@ function render() {
         ) &&
 
         String(r.name || '')
+
             .toLowerCase()
+
             .includes(query)
 
     );
-
-    // Clear previous results
 
     ['stats', 'bars', 'rows'].forEach(id => {
 
@@ -1524,68 +2810,90 @@ function render() {
 
     });
 
-    // Statistics
+    // Summary cards
 
-    const cards = [
+    createStat(
 
-        [
+        'total',
 
-            'إجمالي المؤشرات',
+        'إجمالي المؤشرات',
 
-            rows.length,
+        rows.length,
 
-            '#10283e'
+        'المؤشرات ضمن نطاق العرض'
 
-        ],
+    );
 
-        ...Object.keys(labels).map(k => [
+    createStat(
 
-            labels[k],
+        'good',
 
-            rows.filter(
-                r => state(r) === k
-            ).length,
+        'المؤشرات المحققة',
 
-            colors[k]
+        rows.filter(
+            r => state(r) === 'good'
+        ).length,
 
-        ])
+        'نسبة تحقق 90% فأعلى'
 
-    ];
+    );
 
-    cards.forEach(([label, count, color]) => {
+    createStat(
 
-        const card = el(
-            'div',
-            undefined,
-            $('stats')
-        );
+        'warn',
 
-        card.className = 'stat';
+        'بحاجة إلى متابعة',
 
-        card.style.borderTopColor = color;
+        rows.filter(
+            r => state(r) === 'warn'
+        ).length,
 
-        el('small', label, card);
+        'من 60% إلى أقل من 90%'
 
-        const number = el(
-            'strong',
-            count,
-            card
-        );
+    );
 
-        number.style.color = color;
+    createStat(
 
-    });
+        'bad',
+
+        'بحاجة إلى إجراء عاجل',
+
+        rows.filter(
+            r => state(r) === 'bad'
+        ).length,
+
+        'نسبة تحقق أقل من 60%'
+
+    );
+
+    createStat(
+
+        'none',
+
+        'غير متوفر',
+
+        rows.filter(
+            r => state(r) === 'none'
+        ).length,
+
+        'مؤشرات دون نتائج متاحة'
+
+    );
 
     // Shared gauge scale
-    // All indicators use the same scale
-    // so their performance can be compared.
 
     const highestValue = data.reduce(
+
         (max, r) => Math.max(
+
             max,
+
             achievement(r) ?? 0
+
         ),
+
         100
+
     );
 
     const maxScale = Math.max(
@@ -1596,7 +2904,7 @@ function render() {
 
     );
 
-    // Create KPI cards and table
+    // Create indicator cards and table
 
     rows.forEach(r => {
 
@@ -1614,7 +2922,7 @@ function render() {
 
             'div',
 
-            'لا توجد مؤشرات مطابقة',
+            'لا توجد مؤشرات مطابقة لخيارات البحث والتصفية',
 
             $('bars')
 
@@ -1623,76 +2931,134 @@ function render() {
         empty.className = 'empty-state';
 
         const tr = el(
+
             'tr',
+
             undefined,
+
             $('rows')
+
         );
 
         const td = el(
+
             'td',
+
             'لا توجد بيانات للعرض',
+
             tr
+
         );
 
         td.colSpan = 8;
 
         td.style.textAlign = 'center';
 
-        td.style.color = '#64748b';
+        td.style.color = '#87928e';
 
     }
 
 }
 
-/* =========================
-   INDICATOR DETAILS
-========================= */
+/* =================================
+   KPI DETAILS
+================================= */
 
 function showDetails(r) {
 
-    const panel = $('detailBody');
+    const body = $('detailBody');
 
-    panel.replaceChildren();
+    body.replaceChildren();
 
     el(
+
         'h2',
+
         displayValue(r.name),
-        panel
+
+        body
+
     );
+
+    const grid = el(
+
+        'div',
+
+        undefined,
+
+        body
+
+    );
+
+    grid.className = 'detail-grid';
 
     const details = [
 
-        ['الإدارة', r.sheet],
+        ['الإدارة / السنة', r.sheet, false],
 
-        ['الهدف الاستراتيجي', r.goal],
+        ['رقم المؤشر', r.id, false],
 
-        ['المحور', r.axis],
+        ['الهدف الاستراتيجي', r.goal, true],
 
-        ['وحدة القياس', r.unit],
+        ['المحور', r.axis, true],
 
-        ['القطبية', r.polarity],
+        ['وحدة القياس', r.unit, false],
 
-        ['دورية القياس', r.frequency],
+        ['القطبية', r.polarity, false],
 
-        ['النتيجة الفعلية', r.result],
+        ['دورية القياس', r.frequency, false],
 
-        ['المستهدف', r.target],
+        ['النتيجة الفعلية', r.result, false],
 
-        ['نسبة التحقق', pct(r)],
+        ['المستهدف', r.target, false],
 
-        ['الحالة', labels[state(r)]]
+        ['نسبة التحقق', pct(r), false],
+
+        ['حالة الأداء', labels[state(r)], true]
 
     ];
 
-    details.forEach(([label, value]) => {
+    details.forEach(([label, value, full]) => {
 
-        el('strong', label, panel);
+        const item = el(
 
-        el(
-            'p',
-            displayValue(value),
-            panel
+            'div',
+
+            undefined,
+
+            grid
+
         );
+
+        item.className = full
+
+            ? 'detail-item full'
+
+            : 'detail-item';
+
+        el('small', label, item);
+
+        const text = el(
+
+            'strong',
+
+            displayValue(value),
+
+            item
+
+        );
+
+        if (
+
+            label === 'نسبة التحقق' ||
+
+            label === 'حالة الأداء'
+
+        ) {
+
+            text.style.color = colors[state(r)];
+
+        }
 
     });
 
@@ -1700,21 +3066,26 @@ function showDetails(r) {
 
 }
 
-/* =========================
-   LOAD GOOGLE SHEETS DATA
-========================= */
+/* =================================
+   LOAD LIVE DATA
+================================= */
 
 async function load() {
 
     $('message').textContent =
         'جاري تحميل البيانات...';
 
+    $('connectionDot').className =
+        'connection-dot';
+
     $('refresh').disabled = true;
 
     try {
 
         const response = await fetch(
+
             API_URL,
+
             {
 
                 redirect: 'follow',
@@ -1722,12 +3093,15 @@ async function load() {
                 cache: 'no-store'
 
             }
+
         );
 
         if (!response.ok) {
 
             throw new Error(
+
                 'HTTP ' + response.status
+
             );
 
         }
@@ -1749,21 +3123,23 @@ async function load() {
         if (!Array.isArray(result.data)) {
 
             throw new Error(
+
                 'تنسيق البيانات غير صحيح'
+
             );
 
         }
 
         data = result.data;
 
-        // Department filter
-
         options(
 
             'sheet',
 
             [...new Set(
+
                 data.map(r => r.sheet)
+
             )].filter(Boolean),
 
             'جميع الإدارات'
@@ -1774,17 +3150,33 @@ async function load() {
 
         render();
 
+        $('connectionDot').className =
+            'connection-dot connected';
+
         $('message').textContent =
 
-            'آخر تحديث: ' +
+            'آخر تحديث للبيانات: ' +
 
-            new Date().toLocaleString('ar-AE') +
+            new Date().toLocaleString(
+
+                'ar-AE',
+
+                {
+
+                    timeZone: 'Asia/Dubai'
+
+                }
+
+            ) +
 
             ' | إجمالي المؤشرات: ' +
 
             data.length;
 
     } catch (error) {
+
+        $('connectionDot').className =
+            'connection-dot failed';
 
         $('message').textContent =
 
@@ -1794,6 +3186,24 @@ async function load() {
 
         console.error(error);
 
+        if (!data.length) {
+
+            $('bars').replaceChildren();
+
+            const empty = el(
+
+                'div',
+
+                'تعذر الاتصال بمصدر البيانات. يرجى الضغط على تحديث للمحاولة مجدداً.',
+
+                $('bars')
+
+            );
+
+            empty.className = 'empty-state';
+
+        }
+
     } finally {
 
         $('refresh').disabled = false;
@@ -1802,9 +3212,9 @@ async function load() {
 
 }
 
-/* =========================
+/* =================================
    EVENT LISTENERS
-========================= */
+================================= */
 
 $('sheet').onchange = () => {
 
@@ -1822,10 +3232,10 @@ $('search').oninput = render;
 
 $('refresh').onclick = load;
 
-// Close details when clicking outside
-
 $('detail').addEventListener(
+
     'click',
+
     event => {
 
         if (event.target === $('detail')) {
@@ -1835,11 +3245,14 @@ $('detail').addEventListener(
         }
 
     }
+
 );
 
-/* =========================
-   AUTOMATIC DATA LOADING
-========================= */
+/* =================================
+   INITIALIZE DASHBOARD
+================================= */
+
+render();
 
 load();
 
