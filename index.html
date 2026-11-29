@@ -15,6 +15,10 @@ content="width=device-width, initial-scale=1.0">
 
 <style>
 
+/* =========================
+   GENERAL STYLE
+========================= */
+
 * {
     box-sizing: border-box;
 }
@@ -37,6 +41,10 @@ body {
     font-family: Tahoma, Arial, sans-serif;
 }
 
+/* =========================
+   HEADER
+========================= */
+
 header {
     background: var(--navy);
     color: white;
@@ -46,38 +54,34 @@ header {
 
 header h1 {
     margin: 10px 0;
-    font-size: 25px;
+    font-size: 26px;
 }
 
 header p {
     color: #d7c49d;
     margin-bottom: 0;
-}
-
-header small {
-    color: #d7c49d;
+    font-size: 15px;
 }
 
 main {
-    max-width: 1450px;
+    max-width: 1600px;
     margin: auto;
     padding: 24px;
 }
 
-.filters,
-.panel,
-.stat {
-    background: white;
-    border: 1px solid #e1e6ec;
-    border-radius: 14px;
-    padding: 20px;
-}
+/* =========================
+   FILTERS
+========================= */
 
 .filters {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
     align-items: center;
+    gap: 12px;
+    background: white;
+    border: 1px solid #e1e6ec;
+    border-radius: 14px;
+    padding: 20px;
 }
 
 select,
@@ -89,6 +93,15 @@ button {
     border-radius: 8px;
     background: white;
     color: inherit;
+}
+
+select {
+    max-width: 100%;
+}
+
+input {
+    flex: 1;
+    min-width: 160px;
 }
 
 button {
@@ -106,12 +119,18 @@ button:hover {
 button:disabled {
     opacity: 0.5;
     cursor: not-allowed;
+    transform: none;
 }
 
-input {
-    flex: 1;
-    min-width: 160px;
+#message {
+    color: var(--gray);
+    font-size: 13px;
+    padding: 6px;
 }
+
+/* =========================
+   STATISTICS CARDS
+========================= */
 
 .stats {
     display: grid;
@@ -122,7 +141,11 @@ input {
 }
 
 .stat {
-    border-top: 3px solid var(--gold);
+    background: white;
+    padding: 20px;
+    border: 1px solid #e1e6ec;
+    border-top: 4px solid var(--gold);
+    border-radius: 14px;
     transition: 0.2s;
 }
 
@@ -131,90 +154,313 @@ input {
     box-shadow: 0 8px 20px #0000000d;
 }
 
+.stat small {
+    color: var(--gray);
+    font-size: 13px;
+}
+
 .stat strong {
     display: block;
-    font-size: 34px;
+    font-size: 36px;
     margin-top: 12px;
 }
 
+/* =========================
+   PANELS
+========================= */
+
 .panel {
-    margin: 18px 0;
+    background: white;
+    border: 1px solid #e1e6ec;
+    border-radius: 16px;
+    padding: 22px;
+    margin: 20px 0;
 }
 
 .panel h2 {
-    font-size: 19px;
-    margin-bottom: 25px;
+    font-size: 21px;
+    margin: 0 0 8px;
 }
 
-.bar {
-    height: 12px;
-    background: #e9edf2;
-    border-radius: 8px;
-    overflow: hidden;
-    margin: 8px 0 18px;
+.panel-description {
+    color: var(--gray);
+    font-size: 13px;
+    margin: 0 0 24px;
+    line-height: 1.8;
 }
 
-.bar span {
-    display: block;
-    height: 100%;
-    border-radius: 8px;
-    transition: width 0.5s;
+/* =========================
+   KPI GRID
+========================= */
+
+.kpi-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+    gap: 16px;
 }
 
-.line {
+.kpi-card {
     display: flex;
-    justify-content: space-between;
-    gap: 15px;
-    font-size: 14px;
+    flex-direction: column;
+    min-width: 0;
+    background: #ffffff;
+    border: 1px solid #e1e6ec;
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: 0 4px 15px #00000005;
+    transition: 0.25s;
+    overflow: hidden;
 }
+
+.kpi-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px #10283e12;
+    border-color: var(--gold);
+}
+
+.kpi-department {
+    color: var(--gray);
+    font-size: 11px;
+    background: #f1f4f7;
+    border-radius: 6px;
+    padding: 6px 10px;
+    align-self: flex-start;
+    margin-bottom: 12px;
+}
+
+.kpi-name {
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1.8;
+    text-align: center;
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* =========================
+   SEMICIRCULAR GAUGE
+========================= */
+
+.gauge-container {
+    position: relative;
+    width: 100%;
+    max-width: 260px;
+    margin: 0 auto;
+}
+
+.gauge-container svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+}
+
+.gauge-background {
+    fill: none;
+    stroke: #e9edf2;
+    stroke-width: 12;
+    stroke-linecap: round;
+}
+
+.gauge-fill {
+    fill: none;
+    stroke-width: 12;
+    stroke-linecap: round;
+    transition: stroke-dasharray 0.6s ease;
+}
+
+.gauge-value {
+    font-size: 29px;
+    font-weight: bold;
+    font-family: Tahoma, Arial, sans-serif;
+}
+
+.gauge-label {
+    font-size: 10px;
+    fill: #64748b;
+}
+
+.gauge-scale {
+    font-size: 9px;
+    fill: #94a3b8;
+}
+
+.gauge-target {
+    stroke: var(--gold);
+    stroke-width: 3;
+    stroke-linecap: round;
+}
+
+.kpi-status {
+    text-align: center;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 8px 10px;
+    border-radius: 8px;
+    margin: 5px 0 15px;
+}
+
+/* =========================
+   KPI RESULT AND TARGET
+========================= */
+
+.kpi-meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: auto;
+}
+
+.kpi-meta div {
+    background: #f4f6f9;
+    padding: 12px 6px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.kpi-meta small {
+    display: block;
+    color: var(--gray);
+    font-size: 11px;
+    margin-bottom: 8px;
+}
+
+.kpi-meta strong {
+    display: block;
+    color: var(--navy);
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+
+.kpi-button {
+    width: 100%;
+    margin-top: 14px;
+    padding: 10px;
+    background: transparent;
+    color: var(--navy);
+    border: 1px solid #dce3ea;
+    font-size: 12px;
+    border-radius: 9px;
+}
+
+.kpi-button:hover {
+    background: var(--navy);
+    color: white;
+}
+
+/* =========================
+   TARGET LEGEND
+========================= */
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+    margin: 22px 0 0;
+    font-size: 12px;
+    color: var(--gray);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.legend-target {
+    width: 4px;
+    height: 15px;
+    background: var(--gold);
+    border-radius: 3px;
+}
+
+/* =========================
+   TABLE
+========================= */
 
 .scroll {
-    overflow: auto;
+    overflow-x: auto;
+    border-radius: 10px;
 }
 
 table {
     border-collapse: collapse;
     width: 100%;
-    min-width: 850px;
+    min-width: 900px;
 }
 
 th,
 td {
     text-align: right;
-    padding: 13px;
+    padding: 14px;
     border-bottom: 1px solid #e8edf2;
     vertical-align: middle;
-    font-size: 14px;
+    font-size: 13px;
 }
 
 th {
     background: var(--navy);
     color: white;
+    font-weight: bold;
+    white-space: nowrap;
 }
 
 td {
     white-space: pre-line;
+    line-height: 1.8;
+}
+
+tbody tr:nth-child(even) {
+    background: #fafbfd;
 }
 
 tbody tr:hover {
-    background: #f7f9fc;
+    background: #f0f4f8;
 }
 
-small {
-    color: var(--gray);
+.table-button {
+    padding: 7px 15px;
+    font-size: 12px;
 }
+
+/* =========================
+   DETAILS WINDOW
+========================= */
 
 dialog {
     border: 0;
-    border-radius: 15px;
+    border-radius: 18px;
     max-width: 650px;
-    width: 90%;
+    max-height: 85vh;
+    width: 92%;
     padding: 25px;
     color: var(--navy);
+    box-shadow: 0 20px 60px #0003;
 }
 
 dialog::backdrop {
-    background: #0008;
+    background: #10283e99;
+    backdrop-filter: blur(3px);
+}
+
+#detailBody h2 {
+    font-size: 20px;
+    line-height: 1.8;
+    margin: 0 0 22px;
+}
+
+#detailBody strong {
+    font-size: 13px;
 }
 
 #detailBody p {
@@ -222,19 +468,59 @@ dialog::backdrop {
     padding: 12px;
     border-radius: 8px;
     line-height: 1.8;
+    font-size: 14px;
+    margin: 6px 0 16px;
+    white-space: pre-wrap;
 }
 
-#message {
-    color: var(--gray);
-    font-size: 14px;
-    padding: 5px;
+.close-button {
+    width: 100%;
 }
+
+/* =========================
+   EMPTY STATE
+========================= */
+
+.empty-state {
+    grid-column: 1 / -1;
+    color: var(--gray);
+    text-align: center;
+    padding: 40px;
+    background: #f8fafc;
+    border-radius: 12px;
+}
+
+/* =========================
+   FOOTER
+========================= */
 
 footer {
     text-align: center;
     color: var(--gray);
     padding: 25px;
     font-size: 12px;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 1250px) {
+
+    .kpi-grid {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 900px) {
+
+    .kpi-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
 }
 
 @media (max-width: 600px) {
@@ -248,7 +534,15 @@ footer {
     }
 
     header h1 {
-        font-size: 20px;
+        font-size: 21px;
+    }
+
+    header p {
+        font-size: 12px;
+    }
+
+    .filters {
+        padding: 14px;
     }
 
     .filters select,
@@ -259,19 +553,104 @@ footer {
 
     .stats {
         grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .stat {
+        padding: 15px;
     }
 
     .stat strong {
         font-size: 28px;
     }
 
+    .stat small {
+        font-size: 11px;
+    }
+
+    .panel {
+        padding: 13px;
+    }
+
+    .panel h2 {
+        font-size: 18px;
+    }
+
+    .kpi-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .kpi-card {
+        padding: 10px;
+        border-radius: 12px;
+    }
+
+    .kpi-name {
+        font-size: 11px;
+        min-height: 90px;
+        line-height: 1.7;
+    }
+
+    .kpi-department {
+        font-size: 9px;
+        padding: 5px;
+    }
+
+    .kpi-status {
+        font-size: 10px;
+        padding: 7px 4px;
+    }
+
+    .kpi-meta {
+        gap: 5px;
+    }
+
+    .kpi-meta strong {
+        font-size: 13px;
+    }
+
+    .kpi-meta small {
+        font-size: 10px;
+    }
+
+    .kpi-button {
+        font-size: 10px;
+        padding: 9px 4px;
+    }
+
+    .legend {
+        font-size: 10px;
+        gap: 10px;
+    }
+
 }
+
+@media (max-width: 350px) {
+
+    .kpi-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* =========================
+   PRINT
+========================= */
 
 @media print {
 
+    body {
+        background: white;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
     .filters,
     button,
-    footer {
+    footer,
+    #message {
         display: none;
     }
 
@@ -279,145 +658,45 @@ footer {
         padding: 0;
     }
 
-    .panel {
-        break-inside: avoid;
-    }
-
-}
-.kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-    gap: 16px;
-}
-
-.kpi-card {
-    background: #fff;
-    border: 1px solid #e4e9ef;
-    border-radius: 16px;
-    padding: 18px;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.04);
-    transition: 0.2s;
-}
-
-.kpi-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 10px 24px rgba(0,0,0,0.08);
-}
-
-.kpi-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 12px;
-    margin-bottom: 12px;
-}
-
-.kpi-name {
-    font-size: 16px;
-    font-weight: 700;
-    line-height: 1.8;
-    flex: 1;
-}
-
-.kpi-value {
-    font-size: 28px;
-    font-weight: 800;
-    white-space: nowrap;
-}
-
-.kpi-badge {
-    display: inline-block;
-    padding: 6px 10px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 700;
-    margin-bottom: 12px;
-}
-
-.kpi-meta {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-    margin-bottom: 14px;
-}
-
-.kpi-meta div {
-    background: #f7f9fc;
-    border-radius: 10px;
-    padding: 10px;
-}
-
-.kpi-meta small {
-    display: block;
-    color: var(--gray);
-    margin-bottom: 6px;
-    font-size: 12px;
-}
-
-.kpi-meta strong {
-    font-size: 14px;
-    color: var(--navy);
-}
-
-.kpi-track {
-    height: 10px;
-    background: #e9edf2;
-    border-radius: 999px;
-    overflow: hidden;
-    margin-bottom: 8px;
-}
-
-.kpi-fill {
-    height: 100%;
-    border-radius: 999px;
-}
-
-.kpi-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    font-size: 12px;
-    color: var(--gray);
-    margin-top: 6px;
-}
-
-.kpi-button {
-    background: var(--navy);
-    color: #fff;
-    border: 0;
-    border-radius: 8px;
-    padding: 8px 14px;
-    cursor: pointer;
-    font: inherit;
-}
-
-.kpi-button:hover {
-    background: #254761;
-}
-
-@media (max-width: 600px) {
     .kpi-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
     }
 
-    .kpi-top {
-        flex-direction: column;
-        align-items: flex-start;
+    .kpi-card,
+    .stat,
+    tr {
+        break-inside: avoid;
+        box-shadow: none;
     }
 
-    .kpi-value {
-        font-size: 24px;
+    .scroll {
+        overflow: visible;
     }
+
+    table {
+        min-width: 0;
+    }
+
+    th,
+    td {
+        font-size: 10px;
+        padding: 7px;
+    }
+
 }
+
 </style>
 
 </head>
 
 <body>
 
-<header>
+<!-- ======================
+     HEADER
+======================= -->
 
+<header>
 
     <h1>لوحة الأداء الاستراتيجي</h1>
 
@@ -427,15 +706,21 @@ footer {
 
 <main>
 
+    <!-- FILTERS -->
+
     <div class="filters">
 
-        <select id="sheet">
+        <select id="sheet"
+                aria-label="الإدارة">
 
-            <option>جاري تحميل الإدارات...</option>
+            <option value="all">
+                جميع الإدارات
+            </option>
 
         </select>
 
-        <select id="goal">
+        <select id="goal"
+                aria-label="الهدف الاستراتيجي">
 
             <option value="all">
                 جميع الأهداف
@@ -443,7 +728,8 @@ footer {
 
         </select>
 
-        <select id="status">
+        <select id="status"
+                aria-label="حالة المؤشر">
 
             <option value="all">
                 جميع الحالات
@@ -454,11 +740,11 @@ footer {
             </option>
 
             <option value="warn">
-                دون المستهدف بقليل
+                بحاجة إلى متابعة
             </option>
 
             <option value="bad">
-                دون المستهدف بكثير
+                بحاجة إلى إجراء عاجل
             </option>
 
             <option value="none">
@@ -468,8 +754,10 @@ footer {
         </select>
 
         <input
+            type="search"
             id="search"
-            placeholder="بحث عن مؤشر...">
+            placeholder="بحث عن مؤشر..."
+            aria-label="بحث عن مؤشر">
 
         <button id="refresh">
             تحديث البيانات
@@ -485,19 +773,76 @@ footer {
         جاري تحميل البيانات...
     </p>
 
+    <!-- STATISTICS -->
+
     <div class="stats" id="stats"></div>
 
-<section class="panel">
+    <!-- KPI CARDS -->
 
-    <h2>بطاقات المؤشرات</h2>
+    <section class="panel">
 
-    <div id="bars" class="kpi-grid"></div>
+        <h2>نسبة تحقق المؤشرات</h2>
 
-</section>
+        <p class="panel-description">
+            عرض مستوى الأداء لكل مؤشر مقارنة
+            بالمستهدف المحدد
+        </p>
+
+        <div id="bars" class="kpi-grid"></div>
+
+        <div class="legend">
+
+            <div class="legend-item">
+
+                <span class="legend-dot"
+                      style="background:#16804a">
+                </span>
+
+                90% فأعلى
+
+            </div>
+
+            <div class="legend-item">
+
+                <span class="legend-dot"
+                      style="background:#b68108">
+                </span>
+
+                من 60% إلى أقل من 90%
+
+            </div>
+
+            <div class="legend-item">
+
+                <span class="legend-dot"
+                      style="background:#c93636">
+                </span>
+
+                أقل من 60%
+
+            </div>
+
+            <div class="legend-item">
+
+                <span class="legend-target"></span>
+
+                المستهدف المرجعي 100%
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- DATA TABLE -->
 
     <section class="panel">
 
         <h2>تفاصيل مؤشرات الأداء</h2>
+
+        <p class="panel-description">
+            النتائج والمستهدفات ونسب التحقق
+        </p>
 
         <div class="scroll">
 
@@ -506,13 +851,23 @@ footer {
                 <thead>
 
                     <tr>
+
                         <th>م</th>
+
+                        <th>الإدارة</th>
+
                         <th>المؤشر</th>
+
                         <th>النتيجة</th>
+
                         <th>المستهدف</th>
+
                         <th>نسبة التحقق</th>
+
                         <th>الحالة</th>
+
                         <th>التفاصيل</th>
+
                     </tr>
 
                 </thead>
@@ -527,12 +882,18 @@ footer {
 
 </main>
 
+<!-- DETAILS DIALOG -->
+
 <dialog id="detail">
 
     <div id="detailBody"></div>
 
-    <button onclick="document.getElementById('detail').close()">
+    <button
+        class="close-button"
+        onclick="document.getElementById('detail').close()">
+
         إغلاق
+
     </button>
 
 </dialog>
@@ -545,9 +906,9 @@ footer {
 
 <script>
 
-// ============================
-// APPS SCRIPT URL
-// ============================
+/* =========================
+   APPS SCRIPT CONNECTION
+========================= */
 
 const API_URL =
 'https://script.google.com/macros/s/AKfycbwMgUT6i-bGIY6v-4l65OH15h86IxYdWp21jCePpiwzpVe-rPJWJZXNXMiG2TT3W6xt/exec';
@@ -556,9 +917,9 @@ const $ = id => document.getElementById(id);
 
 let data = [];
 
-// ============================
-// PERFORMANCE COLORS
-// ============================
+/* =========================
+   COLORS AND STATUS
+========================= */
 
 const colors = {
 
@@ -576,36 +937,48 @@ const labels = {
 
     good: 'يحقق المستهدف',
 
-    warn: 'دون المستهدف بقليل',
+    warn: 'بحاجة إلى متابعة',
 
-    bad: 'دون المستهدف بكثير',
+    bad: 'بحاجة إلى إجراء عاجل',
 
     none: 'غير متوفر'
 
 };
 
-// ============================
-// PERFORMANCE STATUS
-// ============================
+function achievement(r) {
+
+    if (
+        r.achievement === null ||
+        r.achievement === undefined ||
+        r.achievement === ''
+    ) {
+
+        return null;
+
+    }
+
+    const value = Number(r.achievement);
+
+    return Number.isFinite(value)
+        ? value
+        : null;
+
+}
 
 function state(r) {
 
-    if (r.achievement === null) {
+    const value = achievement(r);
 
+    if (value === null) {
         return 'none';
-
     }
 
-    if (r.achievement >= 90) {
-
+    if (value >= 90) {
         return 'good';
-
     }
 
-    if (r.achievement >= 60) {
-
+    if (value >= 60) {
         return 'warn';
-
     }
 
     return 'bad';
@@ -614,63 +987,108 @@ function state(r) {
 
 function pct(r) {
 
-    return r.achievement === null
+    const value = achievement(r);
+
+    return value === null
         ? '—'
-        : r.achievement.toFixed(2) + '%';
+        : value.toFixed(2) + '%';
 
 }
 
-// ============================
-// CREATE ELEMENTS
-// ============================
+function displayValue(value) {
+
+    return value === null ||
+           value === undefined ||
+           value === ''
+        ? '—'
+        : String(value);
+
+}
+
+/* =========================
+   ELEMENT HELPER
+========================= */
 
 function el(tag, text, parent) {
 
-    const n = document.createElement(tag);
+    const node = document.createElement(tag);
 
     if (text !== undefined) {
 
-        n.textContent = text;
+        node.textContent = text;
 
     }
 
     if (parent) {
 
-        parent.append(n);
+        parent.appendChild(node);
 
     }
 
-    return n;
+    return node;
 
 }
 
-// ============================
-// FILTER OPTIONS
-// ============================
+function svgEl(tag, attributes, parent) {
 
-function options(id, values, all) {
+    const node = document.createElementNS(
+        'http://www.w3.org/2000/svg',
+        tag
+    );
 
-    const s = $(id);
+    Object.entries(attributes).forEach(
+        ([key, value]) => {
 
-    const old = s.value;
+            node.setAttribute(key, String(value));
 
-    s.replaceChildren();
+        }
+    );
 
-    if (all) {
+    if (parent) {
 
-        s.add(new Option(all, 'all'));
+        parent.appendChild(node);
 
     }
 
-    values.forEach(v => {
+    return node;
 
-        s.add(new Option(v, v));
+}
+
+/* =========================
+   FILTER OPTIONS
+========================= */
+
+function options(id, values, allLabel) {
+
+    const select = $(id);
+
+    const oldValue = select.value;
+
+    select.replaceChildren();
+
+    if (allLabel) {
+
+        select.add(
+            new Option(allLabel, 'all')
+        );
+
+    }
+
+    values.forEach(value => {
+
+        select.add(
+            new Option(value, value)
+        );
 
     });
 
-    if ([...s.options].some(o => o.value === old)) {
+    if (
+        [...select.options].some(
+            option => option.value === oldValue
+        )
+    ) {
 
-        s.value = old;
+        select.value = oldValue;
 
     }
 
@@ -694,17 +1112,377 @@ function goals() {
 
     ].filter(Boolean);
 
-    options('goal', values, 'جميع الأهداف');
+    options(
+        'goal',
+        values,
+        'جميع الأهداف'
+    );
 
 }
 
-// ============================
-// DISPLAY DASHBOARD
-// ============================
+/* =========================
+   CREATE SEMICIRCLE GAUGE
+========================= */
+
+function createGauge(r, parent, maxScale) {
+
+    const value = achievement(r);
+
+    const k = state(r);
+
+    const container = el(
+        'div',
+        undefined,
+        parent
+    );
+
+    container.className = 'gauge-container';
+
+    const svg = svgEl('svg', {
+
+        viewBox: '0 0 220 145',
+
+        role: 'img',
+
+        'aria-label': 'نسبة التحقق ' + pct(r)
+
+    }, container);
+
+    // Semicircle background
+
+    const arcPath =
+        'M 25 105 A 85 85 0 0 1 195 105';
+
+    svgEl('path', {
+
+        d: arcPath,
+
+        class: 'gauge-background'
+
+    }, svg);
+
+    // Actual achievement arc
+
+    const progress = value === null
+        ? 0
+        : Math.max(
+            0,
+            Math.min(100, value / maxScale * 100)
+        );
+
+    if (progress > 0) {
+
+        svgEl('path', {
+
+            d: arcPath,
+
+            class: 'gauge-fill',
+
+            stroke: colors[k],
+
+            pathLength: 100,
+
+            'stroke-dasharray':
+                progress + ' 100'
+
+        }, svg);
+
+    }
+
+    // Gold reference target at 100%
+
+    const targetAngle =
+        Math.PI * (1 - 100 / maxScale);
+
+    const innerRadius = 76;
+
+    const outerRadius = 95;
+
+    const centerX = 110;
+
+    const centerY = 105;
+
+    const x1 =
+        centerX +
+        innerRadius * Math.cos(targetAngle);
+
+    const y1 =
+        centerY -
+        innerRadius * Math.sin(targetAngle);
+
+    const x2 =
+        centerX +
+        outerRadius * Math.cos(targetAngle);
+
+    const y2 =
+        centerY -
+        outerRadius * Math.sin(targetAngle);
+
+    svgEl('line', {
+
+        x1: x1,
+
+        y1: y1,
+
+        x2: x2,
+
+        y2: y2,
+
+        class: 'gauge-target'
+
+    }, svg);
+
+    // Percentage in the center
+
+    const valueText = svgEl('text', {
+
+        x: 110,
+
+        y: 88,
+
+        'text-anchor': 'middle',
+
+        direction: 'ltr',
+
+        class: 'gauge-value',
+
+        fill: colors[k]
+
+    }, svg);
+
+    valueText.textContent = pct(r);
+
+    // Target label
+
+    const labelText = svgEl('text', {
+
+        x: 110,
+
+        y: 108,
+
+        'text-anchor': 'middle',
+
+        class: 'gauge-label'
+
+    }, svg);
+
+    labelText.textContent =
+        'المستهدف 100%';
+
+    // Scale minimum
+
+    const minimum = svgEl('text', {
+
+        x: 25,
+
+        y: 128,
+
+        'text-anchor': 'middle',
+
+        class: 'gauge-scale'
+
+    }, svg);
+
+    minimum.textContent = '0%';
+
+    // Scale maximum
+
+    const maximum = svgEl('text', {
+
+        x: 195,
+
+        y: 128,
+
+        'text-anchor': 'middle',
+
+        class: 'gauge-scale'
+
+    }, svg);
+
+    maximum.textContent = maxScale + '%';
+
+}
+
+/* =========================
+   CREATE KPI CARD
+========================= */
+
+function createCard(r, maxScale) {
+
+    const k = state(r);
+
+    const card = el(
+        'article',
+        undefined,
+        $('bars')
+    );
+
+    card.className = 'kpi-card';
+
+    // Department and year
+
+    const department = el(
+        'div',
+        displayValue(r.sheet),
+        card
+    );
+
+    department.className = 'kpi-department';
+
+    // Indicator name
+
+    const name = el(
+        'div',
+        displayValue(r.name),
+        card
+    );
+
+    name.className = 'kpi-name';
+
+    // Semicircle gauge
+
+    createGauge(r, card, maxScale);
+
+    // Performance status
+
+    const status = el(
+        'div',
+        labels[k],
+        card
+    );
+
+    status.className = 'kpi-status';
+
+    status.style.color = colors[k];
+
+    status.style.background =
+        colors[k] + '15';
+
+    // Actual result and target
+
+    const meta = el(
+        'div',
+        undefined,
+        card
+    );
+
+    meta.className = 'kpi-meta';
+
+    const resultBox = el(
+        'div',
+        undefined,
+        meta
+    );
+
+    el('small', 'النتيجة الفعلية', resultBox);
+
+    el(
+        'strong',
+        displayValue(r.result),
+        resultBox
+    );
+
+    const targetBox = el(
+        'div',
+        undefined,
+        meta
+    );
+
+    el('small', 'المستهدف', targetBox);
+
+    el(
+        'strong',
+        displayValue(r.target),
+        targetBox
+    );
+
+    // Details button
+
+    const button = el(
+        'button',
+        'عرض التفاصيل',
+        card
+    );
+
+    button.className = 'kpi-button';
+
+    button.onclick = () => showDetails(r);
+
+}
+
+/* =========================
+   CREATE TABLE ROW
+========================= */
+
+function createTableRow(r) {
+
+    const k = state(r);
+
+    const tr = el(
+        'tr',
+        undefined,
+        $('rows')
+    );
+
+    const values = [
+
+        displayValue(r.id),
+
+        displayValue(r.sheet),
+
+        displayValue(r.name),
+
+        displayValue(r.result),
+
+        displayValue(r.target),
+
+        pct(r),
+
+        labels[k]
+
+    ];
+
+    values.forEach((value, index) => {
+
+        const td = el('td', value, tr);
+
+        if (index === 5 || index === 6) {
+
+            td.style.color = colors[k];
+
+            td.style.fontWeight = 'bold';
+
+        }
+
+    });
+
+    const buttonCell = el(
+        'td',
+        undefined,
+        tr
+    );
+
+    const button = el(
+        'button',
+        'عرض',
+        buttonCell
+    );
+
+    button.className = 'table-button';
+
+    button.onclick = () => showDetails(r);
+
+}
+
+/* =========================
+   MAIN RENDER FUNCTION
+========================= */
 
 function render() {
 
-    const q = $('search').value.trim();
+    const query = $('search').value
+        .trim()
+        .toLowerCase();
 
     const rows = data.filter(r =>
 
@@ -732,9 +1510,13 @@ function render() {
 
         ) &&
 
-        r.name.includes(q)
+        String(r.name || '')
+            .toLowerCase()
+            .includes(query)
 
     );
+
+    // Clear previous results
 
     ['stats', 'bars', 'rows'].forEach(id => {
 
@@ -742,7 +1524,7 @@ function render() {
 
     });
 
-    // Statistics cards
+    // Statistics
 
     const cards = [
 
@@ -752,7 +1534,7 @@ function render() {
 
             rows.length,
 
-            '#14283e'
+            '#10283e'
 
         ],
 
@@ -760,7 +1542,9 @@ function render() {
 
             labels[k],
 
-            rows.filter(r => state(r) === k).length,
+            rows.filter(
+                r => state(r) === k
+            ).length,
 
             colors[k]
 
@@ -770,164 +1554,65 @@ function render() {
 
     cards.forEach(([label, count, color]) => {
 
-        const b = el(
+        const card = el(
             'div',
             undefined,
             $('stats')
         );
 
-        b.className = 'stat';
+        card.className = 'stat';
 
-        b.style.borderTopColor = color;
+        card.style.borderTopColor = color;
 
-        el('small', label, b);
+        el('small', label, card);
 
-        el('strong', count, b).style.color = color;
+        const number = el(
+            'strong',
+            count,
+            card
+        );
+
+        number.style.color = color;
 
     });
 
-    // KPI cards and table
+    // Shared gauge scale
+    // All indicators use the same scale
+    // so their performance can be compared.
+
+    const highestValue = data.reduce(
+        (max, r) => Math.max(
+            max,
+            achievement(r) ?? 0
+        ),
+        100
+    );
+
+    const maxScale = Math.max(
+
+        100,
+
+        Math.ceil(highestValue / 50) * 50
+
+    );
+
+    // Create KPI cards and table
 
     rows.forEach(r => {
 
-        const k = state(r);
+        createCard(r, maxScale);
 
-        // ===== KPI CARD =====
-        const card = el('div', undefined, $('bars'));
-        card.className = 'kpi-card';
-
-        const top = el('div', undefined, card);
-        top.className = 'kpi-top';
-
-        const name = el('div', r.name, top);
-        name.className = 'kpi-name';
-
-        const value = el('div', pct(r), top);
-        value.className = 'kpi-value';
-        value.style.color = colors[k];
-
-        const badge = el('div', labels[k], card);
-        badge.className = 'kpi-badge';
-        badge.style.background = colors[k] + '22';
-        badge.style.color = colors[k];
-
-        const meta = el('div', undefined, card);
-        meta.className = 'kpi-meta';
-
-        const resultBox = el('div', undefined, meta);
-        el('small', 'النتيجة', resultBox);
-        el('strong', r.result || '—', resultBox);
-
-        const targetBox = el('div', undefined, meta);
-        el('small', 'المستهدف', targetBox);
-        el('strong', r.target || '—', targetBox);
-
-        const progress = el('div', undefined, card);
-        progress.className = 'kpi-track';
-
-        const fill = el('div', undefined, progress);
-        fill.className = 'kpi-fill';
-        fill.style.width = Math.max(0, Math.min(100, r.achievement ?? 0)) + '%';
-        fill.style.background = colors[k];
-
-        const footer = el('div', undefined, card);
-        footer.className = 'kpi-footer';
-
-        el('span', 'الهدف المرجعي: 100%', footer);
-
-        const detailsBtn = el('button', 'عرض التفاصيل', footer);
-        detailsBtn.className = 'kpi-button';
-        detailsBtn.onclick = () => showDetails(r);
-
-        // ===== TABLE =====
-        const tr = el(
-            'tr',
-            undefined,
-            $('rows')
-        );
-
-        [
-            r.id,
-            r.name,
-            r.result || '—',
-            r.target || '—',
-            pct(r),
-            labels[k]
-        ].forEach((v, i) => {
-
-            const td = el('td', v, tr);
-
-            if (i >= 4) {
-                td.style.color = colors[k];
-            }
-
-        });
-
-        const button = el(
-            'button',
-            'عرض',
-            el('td', undefined, tr)
-        );
-
-        button.onclick = () => showDetails(r);
+        createTableRow(r);
 
     });
 
-    if (!rows.length) {
-        el('p', 'لا توجد مؤشرات مطابقة', $('bars'));
-    }
-
-        const tr = el(
-            'tr',
-            undefined,
-            $('rows')
-        );
-
-        [
-
-            r.id,
-
-            r.name,
-
-            r.result || '—',
-
-            r.target || '—',
-
-            pct(r),
-
-            labels[k]
-
-        ].forEach((v, i) => {
-
-            const td = el('td', v, tr);
-
-            if (i >= 4) {
-
-                td.style.color = colors[k];
-
-            }
-
-        });
-
-        const button = el(
-
-            'button',
-
-            'عرض',
-
-            el('td', undefined, tr)
-
-        );
-
-        button.onclick = () => showDetails(r);
-
-    });
+    // Empty state
 
     if (!rows.length) {
 
-        el(
+        const empty = el(
 
-            'p',
+            'div',
 
             'لا توجد مؤشرات مطابقة',
 
@@ -935,21 +1620,45 @@ function render() {
 
         );
 
+        empty.className = 'empty-state';
+
+        const tr = el(
+            'tr',
+            undefined,
+            $('rows')
+        );
+
+        const td = el(
+            'td',
+            'لا توجد بيانات للعرض',
+            tr
+        );
+
+        td.colSpan = 8;
+
+        td.style.textAlign = 'center';
+
+        td.style.color = '#64748b';
+
     }
 
 }
 
-// ============================
-// INDICATOR DETAILS
-// ============================
+/* =========================
+   INDICATOR DETAILS
+========================= */
 
 function showDetails(r) {
 
-    const p = $('detailBody');
+    const panel = $('detailBody');
 
-    p.replaceChildren();
+    panel.replaceChildren();
 
-    el('h2', r.name, p);
+    el(
+        'h2',
+        displayValue(r.name),
+        panel
+    );
 
     const details = [
 
@@ -965,7 +1674,7 @@ function showDetails(r) {
 
         ['دورية القياس', r.frequency],
 
-        ['النتيجة', r.result],
+        ['النتيجة الفعلية', r.result],
 
         ['المستهدف', r.target],
 
@@ -977,9 +1686,13 @@ function showDetails(r) {
 
     details.forEach(([label, value]) => {
 
-        el('strong', label, p);
+        el('strong', label, panel);
 
-        el('p', value || '—', p);
+        el(
+            'p',
+            displayValue(value),
+            panel
+        );
 
     });
 
@@ -987,9 +1700,9 @@ function showDetails(r) {
 
 }
 
-// ============================
-// LOAD DATA AUTOMATICALLY
-// ============================
+/* =========================
+   LOAD GOOGLE SHEETS DATA
+========================= */
 
 async function load() {
 
@@ -1000,13 +1713,16 @@ async function load() {
 
     try {
 
-        const response = await fetch(API_URL, {
+        const response = await fetch(
+            API_URL,
+            {
 
-            redirect: 'follow',
+                redirect: 'follow',
 
-            cache: 'no-store'
+                cache: 'no-store'
 
-        });
+            }
+        );
 
         if (!response.ok) {
 
@@ -1020,17 +1736,35 @@ async function load() {
 
         if (!result.ok) {
 
-            throw new Error(result.error);
+            throw new Error(
+
+                result.error ||
+
+                'تعذر استرجاع البيانات'
+
+            );
+
+        }
+
+        if (!Array.isArray(result.data)) {
+
+            throw new Error(
+                'تنسيق البيانات غير صحيح'
+            );
 
         }
 
         data = result.data;
 
+        // Department filter
+
         options(
 
             'sheet',
 
-            [...new Set(data.map(r => r.sheet))],
+            [...new Set(
+                data.map(r => r.sheet)
+            )].filter(Boolean),
 
             'جميع الإدارات'
 
@@ -1044,7 +1778,11 @@ async function load() {
 
             'آخر تحديث: ' +
 
-            new Date().toLocaleString('ar-AE');
+            new Date().toLocaleString('ar-AE') +
+
+            ' | إجمالي المؤشرات: ' +
+
+            data.length;
 
     } catch (error) {
 
@@ -1064,9 +1802,9 @@ async function load() {
 
 }
 
-// ============================
-// EVENT LISTENERS
-// ============================
+/* =========================
+   EVENT LISTENERS
+========================= */
 
 $('sheet').onchange = () => {
 
@@ -1084,7 +1822,24 @@ $('search').oninput = render;
 
 $('refresh').onclick = load;
 
-// Load immediately
+// Close details when clicking outside
+
+$('detail').addEventListener(
+    'click',
+    event => {
+
+        if (event.target === $('detail')) {
+
+            $('detail').close();
+
+        }
+
+    }
+);
+
+/* =========================
+   AUTOMATIC DATA LOADING
+========================= */
 
 load();
 
