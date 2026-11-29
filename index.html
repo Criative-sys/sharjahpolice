@@ -284,7 +284,132 @@ footer {
     }
 
 }
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 16px;
+}
 
+.kpi-card {
+    background: #fff;
+    border: 1px solid #e4e9ef;
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+    transition: 0.2s;
+}
+
+.kpi-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.08);
+}
+
+.kpi-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.kpi-name {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.8;
+    flex: 1;
+}
+
+.kpi-value {
+    font-size: 28px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.kpi-badge {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.kpi-meta {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.kpi-meta div {
+    background: #f7f9fc;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+.kpi-meta small {
+    display: block;
+    color: var(--gray);
+    margin-bottom: 6px;
+    font-size: 12px;
+}
+
+.kpi-meta strong {
+    font-size: 14px;
+    color: var(--navy);
+}
+
+.kpi-track {
+    height: 10px;
+    background: #e9edf2;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.kpi-fill {
+    height: 100%;
+    border-radius: 999px;
+}
+
+.kpi-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--gray);
+    margin-top: 6px;
+}
+
+.kpi-button {
+    background: var(--navy);
+    color: #fff;
+    border: 0;
+    border-radius: 8px;
+    padding: 8px 14px;
+    cursor: pointer;
+    font: inherit;
+}
+
+.kpi-button:hover {
+    background: #254761;
+}
+
+@media (max-width: 600px) {
+    .kpi-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .kpi-top {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .kpi-value {
+        font-size: 24px;
+    }
+}
 </style>
 
 </head>
@@ -363,13 +488,13 @@ footer {
 
     <div class="stats" id="stats"></div>
 
-    <section class="panel">
+<section class="panel">
 
-        <h2>نسبة تحقق المستهدف</h2>
+    <h2>بطاقات المؤشرات</h2>
 
-        <div id="bars"></div>
+    <div id="bars" class="kpi-grid"></div>
 
-    </section>
+</section>
 
     <section class="panel">
 
@@ -662,46 +787,96 @@ function render() {
 
     });
 
-    // Performance bars and table
+    // KPI cards and table
 
     rows.forEach(r => {
 
         const k = state(r);
 
-        const line = el(
-            'div',
-            undefined,
-            $('bars')
-        );
+        // ===== KPI CARD =====
+        const card = el('div', undefined, $('bars'));
+        card.className = 'kpi-card';
 
-        line.className = 'line';
+        const top = el('div', undefined, card);
+        top.className = 'kpi-top';
 
-        el('span', r.name, line);
+        const name = el('div', r.name, top);
+        name.className = 'kpi-name';
 
-        el('strong', pct(r), line)
-            .style.color = colors[k];
+        const value = el('div', pct(r), top);
+        value.className = 'kpi-value';
+        value.style.color = colors[k];
 
-        const bar = el(
-            'div',
-            undefined,
-            $('bars')
-        );
+        const badge = el('div', labels[k], card);
+        badge.className = 'kpi-badge';
+        badge.style.background = colors[k] + '22';
+        badge.style.color = colors[k];
 
-        bar.className = 'bar';
+        const meta = el('div', undefined, card);
+        meta.className = 'kpi-meta';
 
-        const fill = el('span', undefined, bar);
+        const resultBox = el('div', undefined, meta);
+        el('small', 'النتيجة', resultBox);
+        el('strong', r.result || '—', resultBox);
 
-        fill.style.width = Math.max(
+        const targetBox = el('div', undefined, meta);
+        el('small', 'المستهدف', targetBox);
+        el('strong', r.target || '—', targetBox);
 
-            0,
+        const progress = el('div', undefined, card);
+        progress.className = 'kpi-track';
 
-            Math.min(100, r.achievement ?? 0)
-
-        ) + '%';
-
+        const fill = el('div', undefined, progress);
+        fill.className = 'kpi-fill';
+        fill.style.width = Math.max(0, Math.min(100, r.achievement ?? 0)) + '%';
         fill.style.background = colors[k];
 
-        // Table
+        const footer = el('div', undefined, card);
+        footer.className = 'kpi-footer';
+
+        el('span', 'الهدف المرجعي: 100%', footer);
+
+        const detailsBtn = el('button', 'عرض التفاصيل', footer);
+        detailsBtn.className = 'kpi-button';
+        detailsBtn.onclick = () => showDetails(r);
+
+        // ===== TABLE =====
+        const tr = el(
+            'tr',
+            undefined,
+            $('rows')
+        );
+
+        [
+            r.id,
+            r.name,
+            r.result || '—',
+            r.target || '—',
+            pct(r),
+            labels[k]
+        ].forEach((v, i) => {
+
+            const td = el('td', v, tr);
+
+            if (i >= 4) {
+                td.style.color = colors[k];
+            }
+
+        });
+
+        const button = el(
+            'button',
+            'عرض',
+            el('td', undefined, tr)
+        );
+
+        button.onclick = () => showDetails(r);
+
+    });
+
+    if (!rows.length) {
+        el('p', 'لا توجد مؤشرات مطابقة', $('bars'));
+    }
 
         const tr = el(
             'tr',
